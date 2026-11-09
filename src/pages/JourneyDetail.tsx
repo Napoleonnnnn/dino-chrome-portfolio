@@ -3,9 +3,22 @@ import { useQuery } from '@tanstack/react-query';
 import { ArrowLeft, Calendar, MapPin, ImageIcon } from 'lucide-react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
-import type { Journey, JourneyImage } from '@/types';
 
-type JourneyWithImages = Journey & {
+type JourneyImage = {
+  id: string;
+  imageUrl: string;
+  caption: string | null;
+  order: number;
+};
+
+type JourneyWithImages = {
+  id: string;
+  slug: string;
+  title: string;
+  content: string | null;
+  date: string;
+  location: string | null;
+  coverImage: string | null;
   images: JourneyImage[];
 };
 
@@ -62,7 +75,7 @@ export default function JourneyDetail() {
   });
 
   return (
-    <div className="min-h-screen bg-background text-foreground selection:bg-primary/30 selection:text-primary">
+    <div className="h-screen-safe overflow-y-auto bg-background text-foreground selection:bg-primary/30 selection:text-primary">
       {/* Navigation Bar */}
       <nav className="sticky top-0 z-50 bg-background/80 backdrop-blur-md border-b border-border/40 w-full">
         <div className="max-w-4xl mx-auto px-6 h-16 flex items-center">
@@ -116,7 +129,7 @@ export default function JourneyDetail() {
         </header>
 
         {/* Content Section (Markdown) */}
-        <article className="prose prose-invert prose-lg max-w-none prose-headings:font-bold prose-a:text-primary hover:prose-a:text-primary/80 prose-img:rounded-xl prose-img:border prose-img:border-border/50 prose-hr:border-border/50 prose-blockquote:border-l-primary prose-blockquote:bg-secondary/20 prose-blockquote:px-6 prose-blockquote:py-2 prose-blockquote:rounded-r-lg prose-blockquote:not-italic prose-blockquote:text-muted-foreground">
+        <article className="prose prose-lg max-w-none dark:prose-invert prose-headings:font-bold prose-a:text-primary hover:prose-a:text-primary/80 prose-img:rounded-xl prose-img:border prose-img:border-border/50 prose-hr:border-border/50 prose-blockquote:border-l-primary prose-blockquote:bg-secondary/20 prose-blockquote:px-6 prose-blockquote:py-2 prose-blockquote:rounded-r-lg prose-blockquote:not-italic prose-blockquote:text-muted-foreground">
           {journey.content ? (
             <ReactMarkdown remarkPlugins={[remarkGfm]}>
               {journey.content}

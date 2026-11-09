@@ -1,6 +1,6 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { prisma } from '../_lib/prisma';
-import { handleCors, requireAuth } from '../_lib/auth';
+import { handleCors, requireAuth, verifyAuth } from '../_lib/auth';
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   try {
@@ -15,7 +15,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
     switch (req.method) {
       case 'GET':
-        return await getJourney(journeyId, res);
+        return await getJourney(journeyId, req, res);
       case 'PUT':
         return await updateJourney(journeyId, req, res);
       case 'DELETE':
@@ -23,13 +23,9 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       default:
         return res.status(405).json({ error: 'Method not allowed' });
     }
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error('Unhandled API Error:', error);
-    return res.status(500).json({ 
-      error: 'Internal Server Error', 
-      details: error?.message || String(error),
-      stack: error?.stack 
-    });
+    return res.status(500).json({ error: 'Internal Server Error' });
   }
 }
 
@@ -38,18 +34,21 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
  * Public — fetch a single journey by ID or slug.
  * Includes gallery images.
  */
-async function getJourney(idOrSlug: string, res: VercelResponse) {
+async function getJourney(idOrSlug: string, req: VercelRequest, res: VercelResponse) {
+  // Draft entries are only visible to an authenticated administrator.
+  const publishedOnly = verifyAuth(req) ? {} : { isPublished: true };
+
   // Try by ID first, then by slug
-  let journey = await prisma.journey.findUnique({
-    where: { id: idOrSlug },
+  let journey = await prisma.journey.findFirst({
+    where: { id: idOrSlug, ...publishedOnly },
     include: {
       images: { orderBy: { order: 'asc' } },
     },
   });
 
   if (!journey) {
-    journey = await prisma.journey.findUnique({
-      where: { slug: idOrSlug },
+    journey = await prisma.journey.findFirst({
+      where: { slug: idOrSlug, ...publishedOnly },
       include: {
         images: { orderBy: { order: 'asc' } },
       },

@@ -97,7 +97,7 @@ export function Navigation({ scrollContainerRef }: NavigationProps) {
       <nav className="container mx-auto px-4 sm:px-6 lg:px-12" aria-label="Main navigation">
         <div className="flex items-center justify-between h-16 sm:h-20">
           {/* Logo */}
-          <a href="#" className="text-lg sm:text-xl font-semibold tracking-tight" aria-label="dino.dev — go to homepage">
+          <a href="#hero" className="text-lg sm:text-xl font-semibold tracking-tight" aria-label="dino.dev — go to homepage">
             dino<span className="text-muted-foreground">.dev</span>
           </a>
 

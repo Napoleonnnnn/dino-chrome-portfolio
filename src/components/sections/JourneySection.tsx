@@ -170,7 +170,7 @@ function TimelineCard({ entry, index }: { entry: JourneyEntry; index: number }) 
 }
 
 export function JourneySection() {
-  const { data: journeys, isLoading } = useQuery<JourneyEntry[]>({
+  const { data: journeys, isLoading, isError } = useQuery<JourneyEntry[]>({
     queryKey: ['journeys'],
     queryFn: async () => {
       const res = await fetch('/api/journey');
@@ -211,6 +211,14 @@ export function JourneySection() {
             <div className="flex justify-center py-20 relative z-10">
               <Loader2 className="animate-spin text-muted-foreground" size={32} />
             </div>
+          ) : isError ? (
+            <p className="relative z-10 py-12 text-center text-muted-foreground">
+              Unable to load the journey timeline right now.
+            </p>
+          ) : !journeys?.length ? (
+            <p className="relative z-10 py-12 text-center text-muted-foreground">
+              The journey is just getting started. Check back soon.
+            </p>
           ) : (
             <div className="md:space-y-16">
               {journeys?.map((entry, index) => (

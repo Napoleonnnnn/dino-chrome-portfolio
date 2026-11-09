@@ -14,13 +14,9 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       default:
         return res.status(405).json({ error: 'Method not allowed' });
     }
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error('Unhandled API Error:', error);
-    return res.status(500).json({ 
-      error: 'Internal Server Error', 
-      details: error?.message || String(error),
-      stack: error?.stack 
-    });
+    return res.status(500).json({ error: 'Internal Server Error' });
   }
 }
 

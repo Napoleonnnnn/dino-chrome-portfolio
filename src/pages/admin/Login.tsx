@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '@/context/AuthContext';
 import { toast } from 'sonner';
@@ -10,11 +10,12 @@ export default function Login() {
   const { login, isAuthenticated } = useAuth();
   const navigate = useNavigate();
 
-  // If already authenticated, redirect to admin dashboard
-  if (isAuthenticated) {
-    navigate('/admin/journeys');
-    return null;
-  }
+  // Redirecting from an effect avoids updating the router while this component renders.
+  useEffect(() => {
+    if (isAuthenticated) navigate('/admin/journeys', { replace: true });
+  }, [isAuthenticated, navigate]);
+
+  if (isAuthenticated) return null;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();

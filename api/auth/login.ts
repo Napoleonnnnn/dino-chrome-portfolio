@@ -3,7 +3,7 @@ import jwt from 'jsonwebtoken';
 import bcrypt from 'bcryptjs';
 import { handleCors } from '../_lib/auth.js';
 
-const JWT_SECRET = process.env.JWT_SECRET || 'change-me-in-production';
+const JWT_SECRET = process.env.JWT_SECRET;
 const ADMIN_USERNAME = process.env.ADMIN_USERNAME || 'admin';
 const ADMIN_PASSWORD_HASH = process.env.ADMIN_PASSWORD_HASH || '';
 
@@ -31,6 +31,10 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       return res.status(500).json({ error: 'Admin password not configured. Set ADMIN_PASSWORD_HASH env var.' });
     }
 
+    if (!JWT_SECRET) {
+      return res.status(500).json({ error: 'Admin authentication is not configured. Set JWT_SECRET env var.' });
+    }
+
     const isValid = await bcrypt.compare(password, ADMIN_PASSWORD_HASH);
     if (!isValid) {
       return res.status(401).json({ error: 'Invalid credentials' });
@@ -40,12 +44,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     const token = jwt.sign({ admin: true }, JWT_SECRET, { expiresIn: '7d' });
 
     return res.status(200).json({ token });
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error('Unhandled Login Error:', error);
-    return res.status(500).json({ 
-      error: 'Internal Server Error', 
-      details: error?.message || String(error),
-      stack: error?.stack 
-    });
+    return res.status(500).json({ error: 'Internal Server Error' });
   }
 }
