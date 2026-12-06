@@ -202,8 +202,8 @@ export function Billboard({ p, r = 0, text, sub }: { p: V3; r?: number; text: st
 export function RoadArrow({ p, r = 0 }: { p: V3; r?: number }) {
   return (
     <group position={p} rotation={[0, r, 0]}>
-      <Box p={[-0.12, 0.011, 0]} s={[0.3, 0.008, 0.06]} color="#f2efe6" shadow={false} />
-      <mesh position={[0.08, 0.012, 0]} rotation={[-Math.PI / 2, 0, -Math.PI / 2]}>
+      <Box p={[-0.12, 0.02, 0]} s={[0.3, 0.008, 0.06]} color="#f2efe6" shadow={false} />
+      <mesh position={[0.08, 0.022, 0]} rotation={[-Math.PI / 2, 0, -Math.PI / 2]}>
         <circleGeometry args={[0.1, 3]} />
         <meshStandardMaterial color="#f2efe6" />
       </mesh>
@@ -215,9 +215,9 @@ export function RoadArrow({ p, r = 0 }: { p: V3; r?: number }) {
 export function Grate({ p, r = 0 }: { p: V3; r?: number }) {
   return (
     <group position={p} rotation={[0, r, 0]}>
-      <Box p={[0, 0.006, 0]} s={[0.4, 0.006, 0.16]} color="#3b3d40" metal={0.5} shadow={false} />
+      <Box p={[0, 0.016, 0]} s={[0.4, 0.006, 0.16]} color="#3b3d40" metal={0.5} shadow={false} />
       {[-0.12, -0.04, 0.04, 0.12].map((x) => (
-        <Box key={x} p={[x, 0.01, 0]} s={[0.03, 0.004, 0.13]} color="#202225" shadow={false} />
+        <Box key={x} p={[x, 0.021, 0]} s={[0.03, 0.004, 0.13]} color="#202225" shadow={false} />
       ))}
     </group>
   );

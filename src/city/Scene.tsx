@@ -102,7 +102,7 @@ function Curb({ x0, x1, z0, z1, striped = false }: { x0: number; x1: number; z0:
     if (!along) t.rotation = Math.PI / 2;
     return t;
   }, [striped, len, along]);
-  return <Box p={[(x0 + x1) / 2, SIDEWALK / 2 + 0.01, (z0 + z1) / 2]} s={[x1 - x0, SIDEWALK + 0.02, z1 - z0]} color={striped ? '#ffffff' : '#a9a59c'} map={map} />;
+  return <Box p={[(x0 + x1) / 2, SIDEWALK / 2 + 0.01, (z0 + z1) / 2]} s={[x1 - x0 + 0.016, SIDEWALK + 0.02, z1 - z0 + 0.016]} color={striped ? '#ffffff' : '#a9a59c'} map={map} />;
 }
 
 function Ground() {
@@ -126,7 +126,7 @@ function Ground() {
       </RoundedBox>
       <Box p={[0, -0.07, CZ]} s={[W - 0.1, 0.14, D - 0.1]} color="#6f5a46" />
       {/* the ring road */}
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.002, CZ]} receiveShadow>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.008, CZ]} receiveShadow>
         <planeGeometry args={[W - 0.1, D - 0.1]} />
         <meshStandardMaterial map={asphalt} roughness={0.95} />
       </mesh>
@@ -147,20 +147,20 @@ function Ground() {
       <Curb x0={BX + RW} x1={BX + RW + 0.12} z0={BZ0 - RW} z1={BZ1 + RW} />
       {/* lane dashes, zebra crossings, manholes */}
       {dashes.map(([a, b, vert]) => (
-        <Box key={`${a}:${b}:${vert}`} p={vert ? [a, 0.01, b] : [a, 0.01, b]} s={vert ? [0.06, 0.01, 0.55] : [0.55, 0.01, 0.06]} color="#f2efe6" shadow={false} />
+        <Box key={`${a}:${b}:${vert}`} p={[a, 0.02, b]} s={vert ? [0.06, 0.01, 0.55] : [0.55, 0.01, 0.06]} color="#f2efe6" shadow={false} />
       ))}
       {Array.from({ length: 4 }, (_, i) => (
-        <Box key={`z${i}`} p={[ZEBRA_X, 0.012, BZ1 + 0.2 + i * 0.37]} s={[0.9, 0.01, 0.2]} color="#f2efe6" shadow={false} />
+        <Box key={`z${i}`} p={[ZEBRA_X, 0.022, BZ1 + 0.2 + i * 0.37]} s={[0.9, 0.01, 0.2]} color="#f2efe6" shadow={false} />
       ))}
       {Array.from({ length: 4 }, (_, i) => (
-        <Box key={`zb${i}`} p={[1.2, 0.012, BZ0 - 0.2 - i * 0.37]} s={[0.9, 0.01, 0.2]} color="#f2efe6" shadow={false} />
+        <Box key={`zb${i}`} p={[1.2, 0.022, BZ0 - 0.2 - i * 0.37]} s={[0.9, 0.01, 0.2]} color="#f2efe6" shadow={false} />
       ))}
       {[
         [-4.2, BZ1 + 0.4],
         [3.6, BZ1 + 1.1],
         [BX + 0.5, -2.0],
       ].map(([x, z]) => (
-        <mesh key={`${x}${z}`} rotation={[-Math.PI / 2, 0, 0]} position={[x, 0.012, z]}>
+        <mesh key={`${x}${z}`} rotation={[-Math.PI / 2, 0, 0]} position={[x, 0.03, z]}>
           <circleGeometry args={[0.2, 20]} />
           <meshStandardMaterial color="#55575c" metalness={0.5} roughness={0.6} />
         </mesh>
@@ -172,7 +172,9 @@ function Ground() {
 /** Re-places a building that was modelled at `from` (x,z) to `to`, optionally rotated and scaled. */
 function Place({ from, to, s = 1, r = 0, children }: { from: [number, number]; to: [number, number]; s?: number; r?: number; children: React.ReactNode }) {
   return (
-    <group position={[to[0], 0, to[1]]} rotation={[0, r, 0]} scale={s}>
+    // lift so the model's own pavement level (SIDEWALK) still lands on the pavement after scaling,
+    // otherwise plazas and floors sink into the paving and z-fight with it
+    <group position={[to[0], SIDEWALK * (1 - s), to[1]]} rotation={[0, r, 0]} scale={s}>
       <group position={[-from[0], 0, -from[1]]}>{children}</group>
     </group>
   );
@@ -541,7 +543,7 @@ function Lighting() {
         castShadow
         shadow-mapSize={[1536, 1536]}
         shadow-bias={-0.0004}
-        shadow-normalBias={0.03}
+        shadow-normalBias={0.045}
         shadow-camera-left={-10}
         shadow-camera-right={10}
         shadow-camera-top={9}

@@ -62,7 +62,7 @@ export default function City() {
         shadows={LOW_END ? false : 'soft'}
         dpr={dpr}
         gl={{ antialias: true, powerPreference: 'high-performance', alpha: true, toneMapping: THREE.ACESFilmicToneMapping, toneMappingExposure: 1.05 }}
-        camera={{ fov: 32, position: HOME.cam.toArray() as [number, number, number], near: 0.5, far: 200 }}
+        camera={{ fov: 32, position: HOME.cam.toArray() as [number, number, number], near: 1, far: 120 }}
       >
         <PerformanceMonitor onDecline={() => setDpr(LOW_END ? 1.25 : 1)} onIncline={() => setDpr(Math.min(window.devicePixelRatio, LOW_END ? 1.75 : 2))} />
         <Suspense fallback={null}>

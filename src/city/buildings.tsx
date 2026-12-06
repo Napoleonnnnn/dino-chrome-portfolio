@@ -594,7 +594,7 @@ export function Campus() {
       ))}
 
       {/* front lawn, flag, palms and flowering hedges */}
-      <Grass p={[cx, y0 + 0.006, -2.8]} s={[10.2, 2.4]} color="#86b85a" />
+      <Grass p={[cx, y0 + 0.015, -2.8]} s={[10.2, 2.4]} color="#86b85a" />
       <Box p={[cx, y0 + 0.012, -2.8]} s={[1.4, 0.02, 2.4]} color="#d9d6cf" shadow={false} />
       <Flag p={[cx + 2.3, y0, -2.45]} />
       <Hedge p={[cx - 3.1, y0, -1.95]} w={3.6} />
@@ -1038,7 +1038,7 @@ export function Museum() {
 
   return (
     <group>
-      <Grass p={[x + 0.2, y0 + 0.006, z + 0.5]} s={[5.0, 3.8]} color="#93c264" />
+      <Grass p={[x + 0.2, y0 + 0.015, z + 0.5]} s={[5.0, 3.8]} color="#93c264" />
       <group position={[x, y0, z]}>
         {[-2.1, -1.05, 0, 1.05, 2.1].flatMap((sx) =>
           [-1.25, 0, 1.25].map((sz) => (
@@ -1488,7 +1488,7 @@ export function Mosque() {
   return (
     <group>
       {/* polished marble courtyard, hedges with red flowers at the edges */}
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[x, y0 + 0.008, z + 0.9]} receiveShadow>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[x, y0 + 0.015, z + 0.9]} receiveShadow>
         <planeGeometry args={[4.4, 4.4]} />
         <meshStandardMaterial color="#efece6" roughness={0.18} metalness={0.05} />
       </mesh>
