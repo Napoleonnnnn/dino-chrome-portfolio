@@ -11,17 +11,27 @@ type V3 = [number, number, number];
 type Look = { top: string; bottom: string; head?: 'hijab' | 'peci' | 'hair'; headColor?: string };
 
 /** Small pedestrian, ~0.72 tall, facing +x. `walk` drives the leg swing. */
-function Figure({ look, legs }: { look: Look; legs?: React.RefObject<THREE.Group> }) {
+function Figure({ look, legs, sit = false }: { look: Look; legs?: React.RefObject<THREE.Group>; sit?: boolean }) {
   const head = look.head ?? 'hair';
   return (
     <group>
-      <group ref={legs}>
-        {[-0.045, 0.045].map((z) => (
-          <group key={z} position={[0, 0.32, z]}>
-            <Box p={[0, -0.16, 0]} s={[0.07, 0.32, 0.07]} color={look.bottom} />
+      {sit ? (
+        [-0.045, 0.045].map((z) => (
+          <group key={z}>
+            <Box p={[0.08, 0.22, z]} s={[0.18, 0.07, 0.07]} color={look.bottom} />
+            <Box p={[0.16, 0.11, z]} s={[0.07, 0.22, 0.07]} color={look.bottom} />
           </group>
-        ))}
-      </group>
+        ))
+      ) : (
+        <group ref={legs}>
+          {[-0.045, 0.045].map((z) => (
+            <group key={z} position={[0, 0.32, z]}>
+              <Box p={[0, -0.16, 0]} s={[0.07, 0.32, 0.07]} color={look.bottom} />
+            </group>
+          ))}
+        </group>
+      )}
+      <group position={[0, sit ? -0.1 : 0, 0]}>
       <mesh position={[0, 0.47, 0]} castShadow>
         <capsuleGeometry args={[0.085, 0.16, 4, 8]} />
         <meshStandardMaterial color={look.top} roughness={0.8} />
@@ -54,14 +64,15 @@ function Figure({ look, legs }: { look: Look; legs?: React.RefObject<THREE.Group
           <meshStandardMaterial color="#231a14" />
         </mesh>
       )}
+      </group>
     </group>
   );
 }
 
-export function Person({ p, r = 0, look }: { p: V3; r?: number; look: Look }) {
+export function Person({ p, r = 0, look, sit = false, s = 1 }: { p: V3; r?: number; look: Look; sit?: boolean; s?: number }) {
   return (
-    <group position={p} rotation={[0, r, 0]}>
-      <Figure look={look} />
+    <group position={p} rotation={[0, r, 0]} scale={s}>
+      <Figure look={look} sit={sit} />
     </group>
   );
 }
@@ -180,7 +191,7 @@ export function Billboard({ p, r = 0, text, sub }: { p: V3; r?: number; text: st
       <Box p={[0, 2.25, -0.04]} s={[1.75, 0.68, 0.06]} color="#3a3f46" />
       <mesh position={[0, 2.25, 0.0]}>
         <planeGeometry args={[1.65, 0.58]} />
-        <meshStandardMaterial map={tex} roughness={0.6} />
+        <meshBasicMaterial map={tex} toneMapped={false} />
       </mesh>
       <Box p={[0, 1.88, 0.12]} s={[1.6, 0.03, 0.22]} color="#3a3f46" metal={0.4} />
     </group>

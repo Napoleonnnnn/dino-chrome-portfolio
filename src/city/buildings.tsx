@@ -23,11 +23,14 @@ import {
   Window,
   useNightGlow,
 } from './parts';
-import { acehOrnamentTexture, tileTexture, visionBillboardTexture, wallTexture, woodTexture } from './textures';
+import { useTexture } from '@react-three/drei';
+import { acehOrnamentTexture, f1TvTexture, fishBillboardTexture, tileTexture, umbrellaTexture, visionBillboardTexture, wallTexture, woodTexture } from './textures';
 import { Neon, Palm } from './tech';
 import { LOW_END } from './quality';
+import { Person } from './street';
 
 type V3 = [number, number, number];
+const LOGO_USK = '/city/logo-usk.png';
 export const SIDEWALK = 0.15;
 
 const useLang = () => useCity((s) => s.lang);
@@ -326,8 +329,8 @@ export function Cat({ p, r = 0, color = '#e8a33c' }: { p: V3; r?: number; color?
 /* ═════════════════ AI LAB (NW): modern office crowned with an Acehnese roof ═════════════════ */
 
 export function AILab() {
-  const lang = useLang();
   const billboard = useMemo(() => visionBillboardTexture(), []);
+  const fishBoard = useMemo(() => fishBillboardTexture(), []);
   const bbMat = useNightGlow(0.35, 1.1);
   const glass = useNightGlow(0.03, 0.6);
   const ornament = useMemo(() => acehOrnamentTexture(), []);
@@ -379,7 +382,7 @@ export function AILab() {
       <HipRoof p={[x, y0 + H + 0.05, z]} w={w + 0.7} d={d + 0.7} h={0.65} top={0.62} map={roofTex} />
       <Gable p={[x, y0 + H + 0.45, z + 0.1]} w={2.4} h={1.15} d={1.9} color="#9a3b2a" frame="#f1ece2" louvres={false} face={ornament} />
       <Box p={[x, y0 + H + 1.62, z + 0.1]} s={[0.08, 0.2, 2.0]} color="#f1ece2" />
-      <Sign p={[x, y0 + H - 0.42, front + 0.12]} w={2.0} h={0.42} text="AI LAB" style={{ bg: '#1e2a38', fg: '#ffffff', sub: lang === 'id' ? 'visi komputer · deep learning · MLOps' : 'computer vision · deep learning · MLOps', font: 120 }} />
+      <Sign p={[x, y0 + H - 0.42, front + 0.12]} w={2.0} h={0.42} text="AI LAB" style={{ bg: '#1e2a38', fg: '#ffffff', sub: 'computer vision · deep learning · MLOps', font: 120 }} />
       {/* entrance canopy */}
       <Box p={[x, y0 + 1.0, front + 0.55]} s={[2.2, 0.1, 1.1]} color="#f1ece2" />
       {[-0.95, 0.95].map((dx) => (
@@ -388,14 +391,19 @@ export function AILab() {
       <Box p={[x, y0 + 0.45, front + 0.03]} s={[1.3, 0.85, 0.04]} color="#2b3a4a" rough={0.1} metal={0.6} />
       <Box p={[x, y0 + 0.97, front + 1.1]} s={[2.2, 0.06, 0.02]} color="#9a3b2a" />
 
-      {/* live detection screen on the side facing the campus */}
-      <group position={[x + w / 2 + 0.12, y0 + 2.3, z + 0.1]} rotation={[0, Math.PI / 2, 0]}>
-        <Box p={[0, 0, -0.03]} s={[2.3, 1.35, 0.05]} color="#2a2a2a" />
-        <mesh position={[0, 0, 0.002]}>
-          <planeGeometry args={[2.15, 1.2]} />
-          <meshStandardMaterial ref={bbMat} map={billboard} emissiveMap={billboard} emissive="#ffffff" emissiveIntensity={0.35} />
-        </mesh>
-      </group>
+      {/* live detection screen high on the side wall, above the mosque domes */}
+      {[
+        { tex: billboard, dz: 0.72 },
+        { tex: fishBoard, dz: -0.72 },
+      ].map(({ tex, dz }, i) => (
+        <group key={i} position={[x + w / 2 + 0.12, y0 + 3.55, z + dz]} rotation={[0, Math.PI / 2, 0]}>
+          <Box p={[0, 0, -0.03]} s={[1.42, 0.82, 0.05]} color="#2a2a2a" />
+          <mesh position={[0, 0, 0.002]}>
+            <planeGeometry args={[1.32, 0.72]} />
+            <meshStandardMaterial ref={i === 0 ? bbMat : undefined} map={tex} emissiveMap={tex} emissive="#ffffff" emissiveIntensity={0.5} />
+          </mesh>
+        </group>
+      ))}
       <ACUnit p={[x - w / 2 - 0.15, y0 + 1.6, z + 0.4]} r={[0, -Math.PI / 2, 0]} />
       <ACUnit p={[x - w / 2 - 0.15, y0 + 2.6, z - 0.5]} r={[0, -Math.PI / 2, 0]} />
       <PottedPlant p={[x - 1.35, y0, front + 1.0]} s={1.2} />
@@ -460,6 +468,7 @@ const USK_WHITE = '#f4f5f2';
 const USK_GLASS = '#5f7d74';
 
 export function Campus() {
+  const uskLogo = useTexture(LOGO_USK);
   const cx = 6.9, y0 = SIDEWALK;
   const fh = 0.85, floors = 4;
   const wingH = fh * floors + 0.15;
@@ -547,6 +556,11 @@ export function Campus() {
         )),
       )}
       <Gable p={[cx, y0 + coreH + 0.1, coreZ + 0.25]} w={coreW + 1.1} h={2.0} d={coreD + 0.5} />
+      {/* university crest, centred high on the main gable */}
+      <mesh position={[cx, y0 + coreH + 0.78, coreZ + 0.25 + (coreD + 0.5) / 2 + 0.05]}>
+        <planeGeometry args={[1.05, 1.01]} />
+        <meshStandardMaterial map={uskLogo} transparent alphaTest={0.4} roughness={0.5} emissiveMap={uskLogo} emissive="#ffffff" emissiveIntensity={0.25} />
+      </mesh>
 
       {/* portico: tall columns up to the inner gable, sign band across the middle */}
       {[-1.45, -0.55, 0.55, 1.45].map((dx) => (
@@ -646,11 +660,11 @@ function CafeTable({ p, laptop = false }: { p: V3; laptop?: boolean }) {
 }
 
 export function Warkop() {
-  const lang = useLang();
   const wall = useMemo(() => wallTexture('#f1dcc2', 41), []);
   const roof = useMemo(() => repeatTex(tileTexture('#c4552f'), 3, 2), []);
   const ornament = useMemo(() => repeatTex(acehOrnamentTexture(), 3, 1), []);
   const inner = useNightGlow(0.12, 0.9);
+  const tv = useMemo(() => f1TvTexture(), []);
   const w = 3.4, d = 3.0, h = 2.5;
   const roofGeo = useMemo(() => {
     const s = new THREE.Shape();
@@ -717,7 +731,24 @@ export function Warkop() {
           <meshStandardMaterial color={i ? '#e8a33c' : '#c65a3a'} />
         </mesh>
       ))}
-      <Sign p={[0, 1.85, -d / 2 + 0.14]} w={1.4} h={0.32} text="KOPI GAYO" style={{ bg: '#2f7d4a', fg: '#fff4e2', font: 110 }} depth={0.03} />
+      <Sign p={[0.85, 2.0, -d / 2 + 0.14]} w={1.05} h={0.28} text="KOPI GAYO" style={{ bg: '#2f7d4a', fg: '#fff4e2', font: 110 }} depth={0.03} />
+      {/* TV on the back wall, everyone watching the F1 race */}
+      <group position={[-w / 2 + 0.2, 1.22, 0.45]} rotation={[0, Math.PI / 2, 0]}>
+        <Box p={[0, 0, 0]} s={[0.92, 0.56, 0.06]} color="#141414" />
+        <mesh position={[0, 0.01, 0.032]}>
+          <planeGeometry args={[0.84, 0.47]} />
+          <meshBasicMaterial map={tv} toneMapped={false} />
+        </mesh>
+        <Box p={[0, -0.31, -0.02]} s={[0.12, 0.08, 0.06]} color="#2a2a2a" />
+        <Box p={[0, 0, -0.05]} s={[0.2, 0.2, 0.08]} color="#333" />
+      </group>
+      <Person p={[-0.95, 0.04, 0.88]} r={Math.PI / 2} sit s={1.25} look={{ top: '#e2402f', bottom: '#2a2a2a', head: 'peci' }} />
+      <Person p={[-0.5, 0.04, 0.88]} r={Math.PI / 2} sit s={1.25} look={{ top: '#3d6fd8', bottom: '#3a3f46', head: 'hair' }} />
+      <Person p={[1.05, 0.04, 0.93]} r={Math.PI / 2} sit s={1.25} look={{ top: '#f2f2ec', bottom: '#2a2a2a', head: 'hijab', headColor: '#6a8f5a' }} />
+      <Person p={[0.65, 0.04, 0.93]} r={Math.PI / 2} sit s={1.25} look={{ top: '#2f7d4a', bottom: '#5a6a7a', head: 'hair' }} />
+      <Person p={[-0.75, 0.04, 0.12]} r={-Math.PI / 2} sit s={1.25} look={{ top: '#f0b33a', bottom: '#2a2a2a', head: 'hair' }} />
+      {/* barista behind the counter */}
+      <Person p={[-0.15, 0.04, -1.15]} r={-Math.PI / 2} s={1.25} look={{ top: '#2a2622', bottom: '#2a2a2a', head: 'peci' }} />
       {/* long tables, plastic chairs, a laptop or two */}
       <CafeTable p={[-0.75, 0, 0.5]} laptop />
       <PlasticChair p={[-0.95, 0, 0.9]} r={Math.PI} />
@@ -726,13 +757,13 @@ export function Warkop() {
       <CafeTable p={[0.85, 0, 0.55]} />
       <PlasticChair p={[0.65, 0, 0.95]} r={Math.PI} color="#3d6fd8" />
       <PlasticChair p={[1.05, 0, 0.95]} r={Math.PI} />
-      <Awning p={[0, h - 0.3, front]} w={w} d={0.8} a="#2f7d4a" b="#f7efe0" />
-      <StringLights from={[-w / 2, h - 0.6, front + 0.75]} to={[w / 2, h - 0.6, front + 0.75]} sag={0.12} />
+      <Awning p={[0, h - 0.3, front]} w={w} d={0.5} a="#2f7d4a" b="#f7efe0" />
+      <StringLights from={[-w / 2, h - 0.55, front + 0.42]} to={[w / 2, h - 0.55, front + 0.42]} sag={0.12} />
       <Sign
         p={[0, h + 0.4, front + 0.2]}
         w={2.6}
         h={0.5}
-        text={lang === 'id' ? 'WARKOP AKBAR' : "AKBAR'S COFFEE"}
+        text="PONCUT WARKOP"
         style={{ bg: '#2a2622', fg: '#ffd27a', sub: 'sanger · kopi saring · free wifi', font: 100 }}
       />
       <PottedPlant p={[-w / 2 - 0.3, 0, front - 0.2]} s={1.1} />
@@ -816,7 +847,6 @@ function DevBoard({ p, r = 0 }: { p: V3; r?: number }) {
 }
 
 export function Bengkel() {
-  const lang = useLang();
   const wall = useMemo(() => wallTexture('#cfe0dc', 51), []);
   const w = 3.2, d = 3.0, h1 = 2.0, h2 = 1.5;
   const H = h1 + h2;
@@ -841,7 +871,7 @@ export function Bengkel() {
       <Box p={[0, H + 0.08, 0]} s={[w + 0.1, 0.16, d + 0.1]} color="#9aa3ad" />
       <Box p={[0, 0.02, 0]} s={[w, 0.04, d]} color="#8d9096" />
       {/* ground floor: rolling door almost up, workshop inside */}
-      <Shutter p={[0, (h1 - 0.2) / 2, front - 0.02]} w={w - 0.24} h={h1 - 0.2} color="#e08a2a" open={0.82} />
+      <Shutter p={[0, (h1 - 0.2) / 2, front - 0.02]} w={w - 0.24} h={h1 - 0.2} color="#e08a2a" open={0.82} backdrop={false} />
       <Box p={[0, 0.88, -0.75]} s={[2.4, 0.06, 0.7]} color="#a8693f" />
       {[-1.1, 1.1].map((x) => (
         <Box key={x} p={[x, 0.43, -0.75]} s={[0.06, 0.86, 0.6]} color="#555" />
@@ -865,7 +895,7 @@ export function Bengkel() {
         p={[0, h1 + 0.36, front + 0.5]}
         w={2.9}
         h={0.55}
-        text={lang === 'id' ? 'BENGKEL HARDWARE' : 'HARDWARE WORKSHOP'}
+        text="CIPTA UTAMA"
         style={{ bg: '#f2c230', fg: '#2a2622', sub: 'ESP32 · Arduino · servis & solder', font: 92 }}
       />
       {[-0.8, 0.8].map((x) => (
@@ -882,7 +912,35 @@ export function Bengkel() {
         <meshStandardMaterial color="#f2c230" />
       </mesh>
       <Box p={[0.8, H + 0.175, 0.6]} s={[0.36, 0.005, 0.06]} color="#2a2622" shadow={false} />
-      <Scooter p={[1.6, 0, 1.0]} r={Math.PI / 2} />
+      <Scooter p={[2.05, 0, 0.55]} r={Math.PI / 2} />
+      {/* front counter selling IoT parts: boards, sensors, modules under glass */}
+      <group position={[-0.2, 0, front - 0.35]}>
+        <Box p={[0, 0.3, 0]} s={[1.6, 0.6, 0.42]} color="#6b4a32" />
+        <Box p={[0, 0.61, 0]} s={[1.64, 0.03, 0.46]} color="#d9d2c4" />
+        {[
+          [-0.6, '#1f7a8c', 0.16, 0.11],
+          [-0.35, '#1b1b1b', 0.1, 0.18],
+          [-0.12, '#f4f1ea', 0.24, 0.09],
+          [0.13, '#2e5ba8', 0.1, 0.08],
+          [0.3, '#c63a2a', 0.08, 0.08],
+          [0.48, '#1b1b1b', 0.12, 0.08],
+          [0.66, '#2f9a5a', 0.1, 0.1],
+        ].map(([x, c, sx, sz], i) => (
+          <Box key={i} p={[x as number, 0.64, (i % 2) * 0.08 - 0.04]} s={[sx as number, 0.025, sz as number]} color={c as string} shadow={false} />
+        ))}
+        <mesh position={[0, 0.74, -0.02]}>
+          <boxGeometry args={[1.5, 0.2, 0.36]} />
+          <meshStandardMaterial color="#cfe8f0" transparent opacity={0.25} roughness={0.1} />
+        </mesh>
+        <mesh position={[0.6, 0.7, 0.12]} rotation={[Math.PI / 2, 0, 0]}>
+          <cylinderGeometry args={[0.06, 0.06, 0.05, 14]} />
+          <meshStandardMaterial color="#e2402f" />
+        </mesh>
+        <Sign p={[0, 0.32, 0.22]} w={1.3} h={0.26} text="KOMPONEN IoT" style={{ bg: '#2a2622', fg: '#f2c230', font: 110 }} depth={0.02} />
+      </group>
+      <Person p={[-0.35, 0.04, front - 0.9]} r={-Math.PI / 2} s={1.25} look={{ top: '#f2c230', bottom: '#3a3f46', head: 'hair' }} />
+      <Person p={[-0.6, 0.04, front + 0.35]} r={Math.PI / 2} s={1.25} look={{ top: '#3d6fd8', bottom: '#2a2a2a', head: 'hijab', headColor: '#2f3a55' }} />
+      <Person p={[0.25, 0.04, front + 0.4]} r={Math.PI / 2 + 0.4} s={1.25} look={{ top: '#f2f2ec', bottom: '#5a6a7a', head: 'peci' }} />
       {/* back: door, upstairs windows, ladder to the roof, cable spool, crates, AC */}
       <Box p={[-0.9, 0.55, -d / 2 - 0.01]} s={[0.55, 1.05, 0.04]} color="#3f6f6a" />
       {[-0.7, 0.7].map((wx) => (
@@ -935,7 +993,6 @@ function Kecapi({ p }: { p: V3 }) {
 }
 
 export function Museum() {
-  const lang = useLang();
   const wood = useMemo(() => woodTexture('#7a4a2a'), []);
   const thatch = useMemo(() => repeatTex(woodTexture('#5e4330'), 2, 3), []);
   const ornament = useMemo(() => repeatTex(acehOrnamentTexture(), 4, 1), []);
@@ -1051,7 +1108,7 @@ export function Museum() {
           <boxGeometry args={[0.9, 0.6, 0.03]} />
           <meshStandardMaterial color="#1f3a6b" metalness={0.6} roughness={0.2} />
         </mesh>
-        <Sign p={[0, stilt + bodyH + 0.42, d / 2 + 0.47]} w={1.7} h={0.36} text={lang === 'id' ? 'MUSEUM IoT' : 'IoT MUSEUM'} style={{ bg: '#3a2416', fg: '#ffd27a', sub: 'Rumoh Aceh', font: 104 }} />
+        <Sign p={[0, stilt + bodyH + 0.42, d / 2 + 0.47]} w={1.7} h={0.36} text="MUSEUM ACEH" style={{ bg: '#3a2416', fg: '#ffd27a', sub: 'Rumoh Aceh', font: 104 }} />
       </group>
       
       <NightLight p={[x, y0 + 2.4, z + 2.4]} power={6} />
@@ -1249,31 +1306,62 @@ export function SignalTower() {
 
 /* ═════════════════ GRAND MOSQUE (SW, west) — inspired by Baiturrahman's black domes ═════════════════ */
 
+/** Onion dome on an octagonal drum with a white frilled collar and gold finial — Baiturrahman style. */
 function Dome({ p, r, drum = 0.25 }: { p: V3; r: number; drum?: number }) {
+  const onion = useMemo(() => {
+    const pts = [
+      [0.84, 0], [0.98, 0.18], [1.02, 0.36], [0.94, 0.58], [0.72, 0.82], [0.44, 1.02], [0.2, 1.18], [0.06, 1.3], [0, 1.36],
+    ].map(([x, y]) => new THREE.Vector2(x, y));
+    return new THREE.LatheGeometry(pts, 32);
+  }, []);
   return (
     <group position={p}>
       <mesh position={[0, drum / 2, 0]} castShadow>
-        <cylinderGeometry args={[r * 0.92, r * 0.92, drum, 24]} />
+        <cylinderGeometry args={[r * 0.9, r * 0.95, drum, 8]} />
         <meshStandardMaterial color="#f7f5ef" roughness={0.7} />
       </mesh>
-      <mesh position={[0, drum, 0]} scale={[1, 1.25, 1]} castShadow>
-        <sphereGeometry args={[r, 28, 14, 0, Math.PI * 2, 0, Math.PI / 2]} />
-        <meshStandardMaterial color="#202024" roughness={0.45} metalness={0.2} />
+      {drum > 0.12 &&
+        Array.from({ length: 8 }, (_, i) => {
+          const a = (i / 8) * Math.PI * 2 + Math.PI / 8;
+          return (
+            <mesh key={i} position={[Math.sin(a) * r * 0.9, drum * 0.5, Math.cos(a) * r * 0.9]} rotation={[0, a, 0]}>
+              <planeGeometry args={[r * 0.28, drum * 0.55]} />
+              <meshStandardMaterial color="#3a3530" />
+            </mesh>
+          );
+        })}
+      {/* frilled collar */}
+      <mesh position={[0, drum + 0.02, 0]}>
+        <cylinderGeometry args={[r * 0.98, r * 1.02, 0.07, 24]} />
+        <meshStandardMaterial color="#ffffff" roughness={0.6} />
       </mesh>
-      <mesh position={[0, drum + r * 1.25 + 0.08, 0]}>
-        <cylinderGeometry args={[0.012, 0.02, 0.18, 6]} />
+      {Array.from({ length: 16 }, (_, i) => {
+        const a = (i / 16) * Math.PI * 2;
+        return (
+          <mesh key={`f${i}`} position={[Math.sin(a) * r * 0.98, drum + 0.08, Math.cos(a) * r * 0.98]}>
+            <coneGeometry args={[r * 0.07, r * 0.16, 4]} />
+            <meshStandardMaterial color="#ffffff" />
+          </mesh>
+        );
+      })}
+      <mesh geometry={onion} position={[0, drum + 0.04, 0]} scale={[r, r, r]} castShadow>
+        <meshStandardMaterial color="#1d1e24" roughness={0.4} metalness={0.25} />
+      </mesh>
+      <mesh position={[0, drum + 0.04 + r * 1.36 + 0.09, 0]}>
+        <cylinderGeometry args={[0.012, 0.022, 0.2, 6]} />
         <meshStandardMaterial color="#d4a63a" metalness={0.7} roughness={0.3} />
       </mesh>
-      <mesh position={[0, drum + r * 1.25 + 0.2, 0]}>
-        <sphereGeometry args={[0.03, 8, 8]} />
+      <mesh position={[0, drum + 0.04 + r * 1.36 + 0.21, 0]}>
+        <sphereGeometry args={[0.032, 8, 8]} />
         <meshStandardMaterial color="#d4a63a" metalness={0.7} roughness={0.3} />
       </mesh>
     </group>
   );
 }
 
-function ArchRow({ p, n, span, h = 0.6 }: { p: V3; n: number; span: number; h?: number }) {
+function ArchRow({ p, n, span, h = 0.6, door = '#5a3420' }: { p: V3; n: number; span: number; h?: number; door?: string }) {
   const arch = useMemo(() => new THREE.CircleGeometry(0.15, 16, 0, Math.PI), []);
+  const frame = useMemo(() => new THREE.RingGeometry(0.15, 0.2, 16, 1, 0, Math.PI), []);
   const step = span / n;
   return (
     <group position={p}>
@@ -1283,10 +1371,13 @@ function ArchRow({ p, n, span, h = 0.6 }: { p: V3; n: number; span: number; h?: 
           <group key={i} position={[x, 0, 0]}>
             <mesh position={[0, h / 2 - 0.08, 0]}>
               <planeGeometry args={[0.3, h - 0.16]} />
-              <meshStandardMaterial color="#3a3530" />
+              <meshStandardMaterial color={door} />
             </mesh>
             <mesh geometry={arch} position={[0, h - 0.16, 0]}>
-              <meshStandardMaterial color="#3a3530" />
+              <meshStandardMaterial color={door} />
+            </mesh>
+            <mesh geometry={frame} position={[0, h - 0.16, 0.004]}>
+              <meshStandardMaterial color="#ffffff" />
             </mesh>
           </group>
         );
@@ -1295,76 +1386,206 @@ function ArchRow({ p, n, span, h = 0.6 }: { p: V3; n: number; span: number; h?: 
   );
 }
 
-function Umbrella({ p, open = 1 }: { p: V3; open?: number }) {
+/** Crenellated white parapet with little pinnacles, run along one edge. */
+function Parapet({ p, w, r = 0, posts = true }: { p: V3; w: number; r?: number; posts?: boolean }) {
+  const n = Math.max(3, Math.round(w / 0.22));
   return (
-    <group position={p}>
-      <mesh position={[0, 1.0, 0]}>
-        <cylinderGeometry args={[0.05, 0.06, 2.0, 8]} />
-        <meshStandardMaterial color="#f7f5ef" />
-      </mesh>
-      <mesh position={[0, 2.05, 0]} scale={[open, 1, open]} castShadow>
-        <coneGeometry args={[0.85, 0.3, 8, 1, true]} />
-        <meshStandardMaterial color="#f7f5ef" side={THREE.DoubleSide} roughness={0.8} />
-      </mesh>
+    <group position={p} rotation={[0, r, 0]}>
+      <Box p={[0, 0.05, 0]} s={[w, 0.1, 0.08]} color="#ffffff" />
+      {Array.from({ length: n }, (_, i) => (
+        <Box key={i} p={[-w / 2 + (i + 0.5) * (w / n), 0.14, 0]} s={[(w / n) * 0.5, 0.08, 0.08]} color="#ffffff" shadow={false} />
+      ))}
+      {posts &&
+        [-w / 2, w / 2].map((x) => (
+          <group key={x} position={[x, 0, 0]}>
+            <Box p={[0, 0.16, 0]} s={[0.1, 0.32, 0.1]} color="#ffffff" />
+            <mesh position={[0, 0.36, 0]}>
+              <coneGeometry args={[0.05, 0.12, 8]} />
+              <meshStandardMaterial color="#ffffff" />
+            </mesh>
+          </group>
+        ))}
     </group>
   );
 }
 
+/** One of the giant courtyard umbrellas: white column, gold capital, a square canopy that opens by day and folds at night. */
+function GiantUmbrella({ p, h = 2.3, size = 1.7, phase = 0 }: { p: V3; h?: number; size?: number; phase?: number }) {
+  const canopy = useRef<THREE.Group>(null);
+  const lamp = useNightGlow(0, 2.2);
+  const under = useMemo(() => umbrellaTexture(), []);
+  const geo = useMemo(() => {
+    const g = new THREE.PlaneGeometry(size, size, 20, 20);
+    g.rotateX(-Math.PI / 2);
+    const pos = g.attributes.position;
+    const half = size / 2;
+    for (let i = 0; i < pos.count; i++) {
+      const x = pos.getX(i), z = pos.getZ(i);
+      const rr = Math.max(Math.abs(x), Math.abs(z)) / half; // square "radius"
+      const a = Math.atan2(z, x);
+      const sag = (1 - Math.abs(Math.cos(4 * a))) * 0.07 * rr; // fabric dips between the 8 ribs
+      pos.setY(i, 0.32 * Math.pow(rr, 1.6) - sag);
+    }
+    g.computeVertexNormals();
+    return g;
+  }, [size]);
+  const k = useRef(1);
+  useFrame((_, dt) => {
+    const target = useCity.getState().night ? 0.12 : 1;
+    k.current = THREE.MathUtils.damp(k.current, target, 1.2 + phase * 0.3, dt);
+    if (canopy.current) {
+      canopy.current.scale.set(k.current, 0.4 + 0.6 * k.current, k.current);
+      canopy.current.position.y = h + 0.02 - (1 - k.current) * 0.35;
+    }
+  });
+  return (
+    <group position={p}>
+      <mesh position={[0, 0.1, 0]} castShadow>
+        <cylinderGeometry args={[0.13, 0.15, 0.2, 8]} />
+        <meshStandardMaterial color="#f2eee6" />
+      </mesh>
+      <mesh position={[0, h / 2, 0]} castShadow>
+        <cylinderGeometry args={[0.065, 0.08, h, 12]} />
+        <meshStandardMaterial color="#f7f5ef" roughness={0.5} />
+      </mesh>
+      {[0.55, h - 0.08].map((y) => (
+        <mesh key={y} position={[0, y, 0]}>
+          <cylinderGeometry args={[0.1, 0.1, 0.07, 12]} />
+          <meshStandardMaterial color="#d4a63a" metalness={0.6} roughness={0.35} />
+        </mesh>
+      ))}
+      {/* lanterns on the column, lit at night */}
+      {[0, Math.PI].map((a) => (
+        <mesh key={a} position={[Math.sin(a) * 0.12, h * 0.62, Math.cos(a) * 0.12]}>
+          <boxGeometry args={[0.07, 0.12, 0.07]} />
+          <meshStandardMaterial ref={a === 0 ? lamp : undefined} color="#f5d27a" emissive="#ffcf6a" emissiveIntensity={0} />
+        </mesh>
+      ))}
+      <group ref={canopy} position={[0, h, 0]}>
+        <mesh geometry={geo} castShadow>
+          <meshStandardMaterial color="#fbf8f1" roughness={0.7} side={THREE.FrontSide} />
+        </mesh>
+        <mesh geometry={geo} position={[0, -0.01, 0]}>
+          <meshStandardMaterial map={under} roughness={0.8} side={THREE.BackSide} />
+        </mesh>
+        <mesh position={[0, 0.06, 0]}>
+          <sphereGeometry args={[0.07, 10, 8]} />
+          <meshStandardMaterial color="#d4a63a" metalness={0.6} roughness={0.35} />
+        </mesh>
+      </group>
+    </group>
+  );
+}
+
+/**
+ * Masjid Raya Baiturrahman, Banda Aceh: brilliant white walls, black onion domes, dark wooden arched doors,
+ * red-tiled roofs between the domes, crenellated parapets, a tall minaret, and the giant umbrellas on a marble court.
+ */
 export function Mosque() {
   const x = -9.6, z = 4.1, y0 = SIDEWALK;
+  const roof = useMemo(() => repeatTex(tileTexture('#b5482a'), 2, 2), []);
+  const W = 3.4, D = 2.3, H = 1.15;
   return (
     <group>
-      <Grass p={[x, y0 + 0.006, z + 1.0]} s={[4.6, 4.2]} color="#8fc062" />
+      {/* polished marble courtyard, hedges with red flowers at the edges */}
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[x, y0 + 0.008, z + 0.9]} receiveShadow>
+        <planeGeometry args={[4.4, 4.4]} />
+        <meshStandardMaterial color="#efece6" roughness={0.18} metalness={0.05} />
+      </mesh>
+      {[-1, 1].map((sd) => (
+        <Hedge key={sd} p={[x + sd * 1.25, y0, z + 2.95]} w={0.7} d={0.25} />
+      ))}
       <group position={[x, y0, z]}>
-        <Box p={[0, 0.1, 0]} s={[4.0, 0.2, 2.9]} color="#e9e4d8" />
-        <Box p={[0, 0.85, 0]} s={[3.3, 1.3, 2.3]} color="#f7f5ef" rough={0.75} />
-        <ArchRow p={[0, 0.25, 1.156]} n={7} span={3.1} h={0.85} />
-        <group position={[0, 0.25, -1.156]} rotation={[0, Math.PI, 0]}>
+        <Box p={[0, 0.1, 0]} s={[W + 0.6, 0.2, D + 0.6]} color="#e9e4d8" />
+        {[0, 1, 2].map((i) => (
+          <Box key={i} p={[0, 0.03 + i * 0.03, D / 2 + 0.45 + (2 - i) * 0.12]} s={[1.6 - i * 0.1, 0.06 + i * 0.06, 0.3]} color="#f2efe8" />
+        ))}
+        {/* prayer hall */}
+        <Box p={[0, 0.2 + H / 2, 0]} s={[W, H, D]} color="#f7f5ef" rough={0.7} />
+        <Box p={[0, 0.2 + H - 0.22, 0]} s={[W + 0.03, 0.05, D + 0.03]} color="#2f7d4a" shadow={false} />
+        <ArchRow p={[-0.95, 0.22, D / 2 + 0.006]} n={3} span={1.2} h={0.85} />
+        <ArchRow p={[0.95, 0.22, D / 2 + 0.006]} n={3} span={1.2} h={0.85} />
+        <group position={[0, 0.22, -D / 2 - 0.006]} rotation={[0, Math.PI, 0]}>
           <ArchRow p={[0, 0, 0]} n={7} span={3.1} h={0.85} />
         </group>
-        {[-1, 1].map((s) => (
-          <group key={s} position={[s * 1.656, 0.25, 0]} rotation={[0, s * Math.PI / 2, 0]}>
-            <ArchRow p={[0, 0, 0]} n={5} span={2.1} h={0.85} />
+        {[-1, 1].map((sd) => (
+          <group key={sd} position={[sd * (W / 2 + 0.006), 0.22, 0]} rotation={[0, (sd * Math.PI) / 2, 0]}>
+            <ArchRow p={[0, 0, 0]} n={5} span={2.0} h={0.85} />
           </group>
         ))}
-        <Box p={[0, 1.55, 0]} s={[3.45, 0.1, 2.45]} color="#e9e4d8" />
-        {/* front porch */}
-        <Box p={[0, 0.75, 1.4]} s={[1.1, 1.1, 0.5]} color="#f7f5ef" />
-        <ArchRow p={[0, 0.25, 1.656]} n={1} span={0.6} h={0.85} />
-        <Dome p={[0, 1.3, 1.4]} r={0.3} drum={0.08} />
-        {/* the big black domes */}
-        <Dome p={[0, 1.6, -0.1]} r={0.72} drum={0.35} />
-        {[
-          [-1.2, -0.75],
-          [1.2, -0.75],
-          [-1.2, 0.75],
-          [1.2, 0.75],
-        ].map(([dx, dz]) => (
-          <Dome key={`${dx}${dz}`} p={[dx, 1.6, dz]} r={0.34} drum={0.15} />
-        ))}
-        {/* minaret */}
-        <group position={[-1.95, 0.2, -0.75]}>
-          <Box p={[0, 1.6, 0]} s={[0.42, 3.2, 0.42]} color="#f7f5ef" rough={0.75} />
-          {[1.2, 2.3].map((y) => (
-            <Box key={y} p={[0, y, 0]} s={[0.55, 0.08, 0.55]} color="#e9e4d8" />
+        {/* red tiled roofs between the domes */}
+        <HipRoof p={[0, 0.2 + H, -0.35]} w={W - 0.2} d={1.3} h={0.32} top={0.4} map={roof} />
+        <HipRoof p={[-0.95, 0.2 + H, 0.55]} w={0.9} d={0.9} h={0.25} top={0.3} map={roof} />
+        <HipRoof p={[0.95, 0.2 + H, 0.55]} w={0.9} d={0.9} h={0.25} top={0.3} map={roof} />
+        <Parapet p={[0, 0.2 + H, D / 2 - 0.04]} w={W} />
+        <Parapet p={[0, 0.2 + H, -D / 2 + 0.04]} w={W} />
+        <Parapet p={[-W / 2 + 0.04, 0.2 + H, 0]} w={D} r={Math.PI / 2} posts={false} />
+        <Parapet p={[W / 2 - 0.04, 0.2 + H, 0]} w={D} r={Math.PI / 2} posts={false} />
+
+        {/* central porch tower: grand arches, balcony, clock, the main dome */}
+        <group position={[0, 0.2, D / 2 + 0.05]}>
+          <Box p={[0, 0.95, 0]} s={[1.2, 1.9, 0.75]} color="#f9f8f3" rough={0.7} />
+          <ArchRow p={[0, 0.02, 0.38]} n={3} span={1.0} h={0.95} />
+          <Box p={[0, 1.33, 0.4]} s={[1.3, 0.06, 0.12]} color="#2f7d4a" shadow={false} />
+          {/* balcony */}
+          <Box p={[0, 1.52, 0.46]} s={[1.3, 0.05, 0.25]} color="#ffffff" />
+          {Array.from({ length: 9 }, (_, i) => (
+            <Box key={i} p={[-0.6 + i * 0.15, 1.6, 0.57]} s={[0.03, 0.14, 0.03]} color="#ffffff" shadow={false} />
           ))}
-          <Box p={[0, 3.3, 0]} s={[0.36, 0.2, 0.36]} color="#f7f5ef" />
-          <Dome p={[0, 3.4, 0]} r={0.2} drum={0.05} />
+          <Box p={[0, 1.68, 0.57]} s={[1.3, 0.03, 0.04]} color="#ffffff" shadow={false} />
+          <mesh position={[0, 1.2, 0.381]}>
+            <circleGeometry args={[0.09, 20]} />
+            <meshStandardMaterial color="#f2e7c4" />
+          </mesh>
+          <mesh position={[0, 1.2, 0.383]}>
+            <ringGeometry args={[0.09, 0.11, 20]} />
+            <meshStandardMaterial color="#d4a63a" metalness={0.6} roughness={0.35} />
+          </mesh>
+          <Parapet p={[0, 1.9, 0.33]} w={1.2} />
+          <Parapet p={[-0.56, 1.9, 0]} w={0.7} r={Math.PI / 2} posts={false} />
+          <Parapet p={[0.56, 1.9, 0]} w={0.7} r={Math.PI / 2} posts={false} />
+        </group>
+        <Dome p={[0, 2.1, D / 2 - 0.05]} r={0.62} drum={0.42} />
+        {/* side domes over the wings, smaller ones behind */}
+        {[-1, 1].map((sd) => (
+          <group key={sd}>
+            <Box p={[sd * 1.25, 0.2 + H + 0.18, 0.45]} s={[0.85, 0.36, 0.85]} color="#f9f8f3" />
+            <Parapet p={[sd * 1.25, 0.2 + H + 0.36, 0.86]} w={0.85} />
+            <Dome p={[sd * 1.25, 0.2 + H + 0.36, 0.45]} r={0.42} drum={0.2} />
+            <Dome p={[sd * 1.15, 0.2 + H + 0.05, -0.75]} r={0.3} drum={0.16} />
+          </group>
+        ))}
+        <Dome p={[0, 0.2 + H + 0.25, -0.8]} r={0.34} drum={0.2} />
+
+        {/* minaret */}
+        <group position={[-1.95, 0.2, -0.85]}>
+          <mesh position={[0, 2.1, 0]} castShadow>
+            <cylinderGeometry args={[0.2, 0.25, 4.2, 8]} />
+            <meshStandardMaterial color="#f7f5ef" roughness={0.7} />
+          </mesh>
+          {[1.6, 3.2].map((y) => (
+            <group key={y} position={[0, y, 0]}>
+              <mesh>
+                <cylinderGeometry args={[0.33, 0.28, 0.08, 8]} />
+                <meshStandardMaterial color="#ffffff" />
+              </mesh>
+              {Array.from({ length: 8 }, (_, i) => {
+                const a = (i / 8) * Math.PI * 2;
+                return <Box key={i} p={[Math.sin(a) * 0.3, 0.1, Math.cos(a) * 0.3]} s={[0.025, 0.14, 0.025]} color="#ffffff" shadow={false} />;
+              })}
+            </group>
+          ))}
+          <mesh position={[0, 4.35, 0]}>
+            <cylinderGeometry args={[0.15, 0.17, 0.3, 8]} />
+            <meshStandardMaterial color="#f7f5ef" />
+          </mesh>
+          <Dome p={[0, 4.45, 0]} r={0.19} drum={0.04} />
         </group>
       </group>
-      {/* reflecting pool, giant umbrellas, palms */}
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[x, y0 + 0.02, z + 2.75]}>
-        <planeGeometry args={[2.2, 1.3]} />
-        <meshStandardMaterial color="#4f9cc6" metalness={0.3} roughness={0.08} />
-      </mesh>
-      <Box p={[x, y0 + 0.03, z + 2.75]} s={[2.4, 0.04, 1.5]} color="#e9e4d8" shadow={false} />
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[x, y0 + 0.055, z + 2.75]}>
-        <planeGeometry args={[2.2, 1.3]} />
-        <meshStandardMaterial color="#5aa6cf" metalness={0.3} roughness={0.05} />
-      </mesh>
-      <Umbrella p={[x - 1.9, y0, z + 2.6]} />
-      <Umbrella p={[x + 1.9, y0, z + 2.6]} />
-      <Palm p={[x + 1.9, y0, z - 1.0]} s={0.75} lean={-0.12} />
+      {/* the iconic giant umbrellas on the court: open by day, folded at night */}
+      <GiantUmbrella p={[x - 1.6, y0, z + 2.35]} h={1.85} size={1.25} phase={0} />
+      <GiantUmbrella p={[x + 1.6, y0, z + 2.35]} h={1.85} size={1.25} phase={1} />
+      <Palm p={[x + 1.95, y0, z - 1.1]} s={0.75} lean={-0.12} />
     </group>
   );
 }

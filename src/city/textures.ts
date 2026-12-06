@@ -209,7 +209,7 @@ export function plaidTexture() {
   });
 }
 
-/** Billboard for the AI Lab: a fish under a detection box — a nod to Akbar's fish-freshness research. */
+/** Billboard for the AI Lab: a sheep under a detection box — a nod to Akbar's first-author sheep-pregnancy paper. */
 export function visionBillboardTexture() {
   return make('vision-billboard', 512, 256, (ctx, w, h) => {
     const g = ctx.createLinearGradient(0, 0, w, h);
@@ -230,39 +230,43 @@ export function visionBillboardTexture() {
       ctx.lineTo(w, y);
     }
     ctx.stroke();
-    // fish
-    ctx.fillStyle = '#9ec9e6';
+    // sheep: woolly body, dark head and legs
+    ctx.fillStyle = '#2b2622';
+    for (const x of [190, 225, 285, 320]) ctx.fillRect(x, 160, 14, 42);
+    ctx.fillStyle = '#eef1f4';
+    const puffs: [number, number, number][] = [
+      [200, 125, 34], [240, 108, 38], [285, 110, 36], [322, 128, 32], [212, 150, 32], [258, 152, 36], [304, 150, 32], [262, 128, 40],
+    ];
+    for (const [x, y, r] of puffs) {
+      ctx.beginPath();
+      ctx.arc(x, y, r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.fillStyle = '#2b2622';
     ctx.beginPath();
-    ctx.ellipse(230, 135, 110, 52, 0, 0, Math.PI * 2);
+    ctx.ellipse(150, 118, 26, 34, -0.5, 0, Math.PI * 2);
     ctx.fill();
     ctx.beginPath();
-    ctx.moveTo(335, 135);
-    ctx.lineTo(395, 90);
-    ctx.lineTo(395, 180);
-    ctx.closePath();
+    ctx.ellipse(170, 96, 16, 7, -0.3, 0, Math.PI * 2);
     ctx.fill();
     ctx.fillStyle = '#ffffff';
     ctx.beginPath();
-    ctx.arc(160, 122, 16, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.fillStyle = '#10233d';
-    ctx.beginPath();
-    ctx.arc(163, 122, 8, 0, Math.PI * 2);
+    ctx.arc(142, 110, 4, 0, Math.PI * 2);
     ctx.fill();
     // detection boxes
     ctx.strokeStyle = '#46e08a';
     ctx.lineWidth = 5;
-    ctx.strokeRect(105, 70, 305, 135);
+    ctx.strokeRect(110, 62, 260, 146);
     ctx.strokeStyle = '#ffcf5a';
     ctx.lineWidth = 4;
-    ctx.strokeRect(138, 100, 46, 46);
+    ctx.strokeRect(222, 128, 74, 52);
     ctx.font = "700 22px 'JetBrains Mono', monospace";
     ctx.fillStyle = '#46e08a';
-    ctx.fillRect(105, 40, 228, 30);
+    ctx.fillRect(110, 32, 262, 30);
     ctx.fillStyle = '#0d1b33';
-    ctx.fillText('fish · fresh 0.97', 113, 63);
+    ctx.fillText('sheep · pregnant 0.94', 118, 55);
     ctx.fillStyle = '#ffcf5a';
-    ctx.fillText('eye', 138, 92);
+    ctx.fillText('stage 2', 300, 196);
   });
 }
 
@@ -406,5 +410,166 @@ export function busSideTexture() {
     ctx.fillText('Trans Koetaradja', 300, 140);
     ctx.fillStyle = '#f5a524';
     ctx.fillRect(300, 200, 680, 8);
+  });
+}
+
+/** Underside of the Baiturrahman courtyard umbrellas: white fabric with the orange-gold geometric star pattern. */
+export function umbrellaTexture() {
+  return make('umbrella', 512, 512, (ctx, w, h) => {
+    ctx.fillStyle = '#fbf8f1';
+    ctx.fillRect(0, 0, w, h);
+    const c = w / 2;
+    // central orange star burst
+    ctx.fillStyle = '#ee7a1f';
+    ctx.beginPath();
+    for (let i = 0; i < 16; i++) {
+      const a = (i / 16) * Math.PI * 2;
+      const r = i % 2 ? 60 : 130;
+      ctx.lineTo(c + Math.cos(a) * r, c + Math.sin(a) * r);
+    }
+    ctx.closePath();
+    ctx.fill();
+    // gold diamond bands along each rib towards the corners
+    ctx.strokeStyle = '#e8b52a';
+    ctx.lineWidth = 14;
+    for (const s of [150, 200]) {
+      ctx.beginPath();
+      ctx.moveTo(c, c - s);
+      ctx.lineTo(c + s, c);
+      ctx.lineTo(c, c + s);
+      ctx.lineTo(c - s, c);
+      ctx.closePath();
+      ctx.stroke();
+    }
+    ctx.strokeStyle = '#ee7a1f';
+    ctx.lineWidth = 10;
+    ctx.strokeRect(28, 28, w - 56, h - 56);
+    ctx.fillStyle = '#e8b52a';
+    for (const [x, y] of [
+      [c, 70], [c, h - 70], [70, c], [w - 70, c],
+    ]) {
+      ctx.beginPath();
+      ctx.moveTo(x, y - 22);
+      ctx.lineTo(x + 22, y);
+      ctx.lineTo(x, y + 22);
+      ctx.lineTo(x - 22, y);
+      ctx.closePath();
+      ctx.fill();
+    }
+  });
+}
+
+/** Second AI Lab screen: a fish under a detection box — the fish species & freshness paper. */
+export function fishBillboardTexture() {
+  return make('fish-billboard', 512, 256, (ctx, w, h) => {
+    const g = ctx.createLinearGradient(0, 0, w, h);
+    g.addColorStop(0, '#0d1b33');
+    g.addColorStop(1, '#14304f');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, w, h);
+    ctx.strokeStyle = 'rgba(120,200,255,0.12)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    for (let x = 0; x < w; x += 24) {
+      ctx.moveTo(x, 0);
+      ctx.lineTo(x, h);
+    }
+    for (let y = 0; y < h; y += 24) {
+      ctx.moveTo(0, y);
+      ctx.lineTo(w, y);
+    }
+    ctx.stroke();
+    ctx.fillStyle = '#9ec9e6';
+    ctx.beginPath();
+    ctx.ellipse(230, 135, 110, 52, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.moveTo(335, 135);
+    ctx.lineTo(395, 90);
+    ctx.lineTo(395, 180);
+    ctx.closePath();
+    ctx.fill();
+    ctx.fillStyle = '#ffffff';
+    ctx.beginPath();
+    ctx.arc(160, 122, 16, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#10233d';
+    ctx.beginPath();
+    ctx.arc(163, 122, 8, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = '#46e08a';
+    ctx.lineWidth = 5;
+    ctx.strokeRect(105, 70, 305, 135);
+    ctx.strokeStyle = '#ffcf5a';
+    ctx.lineWidth = 4;
+    ctx.strokeRect(138, 100, 46, 46);
+    ctx.font = "700 22px 'JetBrains Mono', monospace";
+    ctx.fillStyle = '#46e08a';
+    ctx.fillRect(105, 40, 228, 30);
+    ctx.fillStyle = '#0d1b33';
+    ctx.fillText('fish · fresh 0.97', 113, 63);
+    ctx.fillStyle = '#ffcf5a';
+    ctx.fillText('eye', 138, 92);
+  });
+}
+
+/** Warkop TV: a live F1 broadcast — track, two cars, timing tower, LIVE bug. */
+export function f1TvTexture() {
+  return make('f1-tv', 512, 288, (ctx, w, h) => {
+    ctx.fillStyle = '#3f8a3a';
+    ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = '#7fb6e0';
+    ctx.fillRect(0, 0, w, 70);
+    ctx.fillStyle = '#d8d8d8';
+    for (let i = 0; i < 8; i++) ctx.fillRect(i * 70 + 10, 52, 46, 18);
+    // track sweeping across
+    ctx.fillStyle = '#4a4d52';
+    ctx.beginPath();
+    ctx.moveTo(0, 150);
+    ctx.lineTo(w, 110);
+    ctx.lineTo(w, 230);
+    ctx.lineTo(0, 270);
+    ctx.closePath();
+    ctx.fill();
+    for (let i = 0; i < 16; i++) {
+      ctx.fillStyle = i % 2 ? '#e2402f' : '#ffffff';
+      const x = i * 34;
+      ctx.fillRect(x, 150 - (x / w) * 40 - 8, 34, 8);
+    }
+    const car = (x: number, y: number, body: string, nose: string) => {
+      ctx.fillStyle = '#111';
+      ctx.fillRect(x + 6, y - 6, 22, 30);
+      ctx.fillRect(x + 76, y - 4, 20, 26);
+      ctx.fillStyle = body;
+      ctx.fillRect(x, y + 4, 110, 14);
+      ctx.fillRect(x + 30, y - 6, 40, 12);
+      ctx.fillStyle = nose;
+      ctx.fillRect(x + 100, y + 6, 22, 8);
+      ctx.fillRect(x - 10, y - 4, 10, 14);
+    };
+    car(250, 165, '#d62a1e', '#f2f2f2');
+    car(80, 190, '#1f2a6b', '#f2c230');
+    // timing tower
+    ctx.fillStyle = 'rgba(10,10,16,0.85)';
+    ctx.fillRect(10, 10, 110, 112);
+    ctx.font = "700 17px 'Space Grotesk', sans-serif";
+    ['1  RED', '2  BLU', '3  ORG', '4  GRN'].forEach((t, i) => {
+      ctx.fillStyle = ['#d62a1e', '#3d6fd8', '#f08a24', '#2f9a5a'][i];
+      ctx.fillRect(14, 38 + i * 21, 4, 17);
+      ctx.fillStyle = '#ffffff';
+      ctx.fillText(t, 24, 53 + i * 21);
+    });
+    ctx.fillStyle = '#e10600';
+    ctx.fillRect(10, 10, 110, 24);
+    ctx.fillStyle = '#ffffff';
+    ctx.fillText('LAP 42/57', 18, 28);
+    ctx.fillStyle = '#e10600';
+    ctx.fillRect(w - 86, 12, 74, 28);
+    ctx.fillStyle = '#ffffff';
+    ctx.font = "800 20px 'Space Grotesk', sans-serif";
+    ctx.fillText('● LIVE', w - 80, 33);
+    ctx.font = "italic 800 30px 'Space Grotesk', sans-serif";
+    ctx.fillStyle = '#ffffff';
+    ctx.fillText('GRAND PRIX', w - 196, h - 16);
   });
 }

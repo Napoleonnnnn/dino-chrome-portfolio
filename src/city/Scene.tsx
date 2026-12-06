@@ -16,7 +16,7 @@ import { AILab, Bengkel, Bin, Campus, Cat, Crate, Laundry, Mosque, Museum, SIDEW
 
 type V3 = [number, number, number];
 /* One city block wrapped by a ring road. */
-const BX = 6.1; // block spans x ∈ [-BX, BX]
+const BX = 7.0; // block spans x ∈ [-BX, BX]
 const BZ0 = -5.0, BZ1 = 2.6; // block spans z ∈ [BZ0, BZ1]
 const RW = 1.5; // road width
 const SW = 0.8; // outer pavement (sides/back)
@@ -472,7 +472,7 @@ function Drone() {
   const g = useRef<THREE.Group>(null);
   const props = useRef<THREE.Group>(null);
   const a = useMemo(() => new THREE.Vector3(1.06, 3.15, 1.48), []);
-  const b = useMemo(() => new THREE.Vector3(4.5, 0.7, -1.7), []);
+  const b = useMemo(() => new THREE.Vector3(5.35, 0.7, -1.7), []);
   const tmp = useMemo(() => new THREE.Vector3(), []);
   useFrame((st, dt) => {
     const t = st.clock.elapsedTime;
@@ -622,7 +622,7 @@ export function CityScene() {
         minDistance={2.5}
         maxDistance={42}
         minPolarAngle={0.25}
-        maxPolarAngle={1.36}
+        maxPolarAngle={Math.PI / 2 - 0.03}
         target={HOME.target}
       />
       <CameraDirector />
@@ -641,31 +641,31 @@ export function CityScene() {
             <Campus />
           </Place>
         </Hotspot>
-        <Hotspot id="contact" labelAt={[4.75, 6.0, -3.3]}>
-          <Place from={[11.0, 3.6]} to={[4.75, -3.3]} s={0.68}>
+        <Hotspot id="contact" labelAt={[5.55, 6.0, -3.3]}>
+          <Place from={[11.0, 3.6]} to={[5.55, -3.3]} s={0.68}>
             <SignalTower />
           </Place>
         </Hotspot>
 
         {/* front row on the street: mosque · warkop · bengkel · museum */}
-        <Place from={[-9.6, 4.1]} to={[-4.75, 0.95]} s={0.55}>
+        <Place from={[-9.6, 4.1]} to={[-5.15, -0.05]} s={0.85}>
           <Mosque />
         </Place>
-        <Hotspot id="about" labelAt={[-2.2, 3.2, 1.5]}>
-          <Place from={[-4.15, 6.9]} to={[-2.2, 1.0]} s={0.8} r={-Math.PI / 2}>
+        <Hotspot id="about" labelAt={[-1.95, 2.75, 1.6]}>
+          <Place from={[-4.15, 6.9]} to={[-1.9, 1.2]} s={0.65} r={-Math.PI / 2}>
             <Warkop />
           </Place>
         </Hotspot>
-        <Hotspot id="skills" labelAt={[0.42, 3.3, 1.5]}>
-          <Place from={[-4.15, 3.4]} to={[0.42, 1.0]} s={0.8} r={-Math.PI / 2}>
+        <Hotspot id="skills" labelAt={[0.3, 2.85, 1.6]}>
+          <Place from={[-4.15, 3.4]} to={[0.3, 1.2]} s={0.65} r={-Math.PI / 2}>
             <Bengkel />
           </Place>
         </Hotspot>
-        <Hotspot id="iot" labelAt={[3.75, 3.7, 1.2]}>
-          <Place from={[6.0, 5.4]} to={[3.75, 0.7]} s={0.75}>
+        <Hotspot id="iot" labelAt={[4.3, 3.7, 1.2]}>
+          <Place from={[6.0, 5.4]} to={[4.3, 0.7]} s={0.75}>
             <Museum />
           </Place>
-          <Place from={[10.9, 7.0]} to={[4.55, -1.75]} s={0.5}>
+          <Place from={[10.9, 7.0]} to={[5.4, -1.75]} s={0.5}>
             <SmartGarden />
           </Place>
         </Hotspot>
@@ -681,32 +681,34 @@ export function CityScene() {
         <Laundry from={[-0.75, 2.0, -0.3]} to={[-1.6, 2.0, -1.15]} n={4} />
 
         {/* block-side street furniture */}
-        <TrafficLight p={[ZEBRA_X - 0.55, SIDEWALK, BZ1 - 0.15]} r={0} phase={0} />
+        <TrafficLight p={[ZEBRA_X - 0.55, SIDEWALK, BZ1 - 0.03]} r={0} phase={0} />
         <TrafficLight p={[ZEBRA_X + 0.55, SIDEWALK, BZ1 + RW + 0.2]} r={Math.PI} phase={5} />
         <StreetLamp p={[1.72, SIDEWALK, BZ1 - 0.15]} r={-Math.PI / 2} />
-        <StreetLamp p={[-3.6, SIDEWALK, BZ1 - 0.15]} r={-Math.PI / 2} />
-        <StreetLamp p={[5.85, SIDEWALK, BZ1 - 0.15]} r={-Math.PI / 2} />
+        <StreetLamp p={[-3.25, SIDEWALK, BZ1 - 0.15]} r={-Math.PI / 2} />
+        <StreetLamp p={[6.6, SIDEWALK, BZ1 - 0.15]} r={-Math.PI / 2} />
 
         {/* far-side pavement: poles and cables, a lamp, a cart, a bench, parked scooters */}
-        <UtilityPole p={[-5.5, SIDEWALK, FRONT]} h={4.6} />
+        <UtilityPole p={[-6.3, SIDEWALK, FRONT]} h={4.6} />
         <UtilityPole p={[0.6, SIDEWALK, FRONT]} h={4.8} transformer />
-        <UtilityPole p={[5.6, SIDEWALK, FRONT]} h={4.6} />
+        <UtilityPole p={[6.4, SIDEWALK, FRONT]} h={4.6} />
         {[0, 1, 2].map((i) => (
           <group key={i}>
-            <Cable from={[-5.5 + (i - 1) * 0.3, 4.55 - (i % 2) * 0.45, FRONT]} to={[0.6 + (i - 1) * 0.3, 4.75 - (i % 2) * 0.45, FRONT]} sag={0.4 + i * 0.08} />
-            <Cable from={[0.6 + (i - 1) * 0.3, 4.75 - (i % 2) * 0.45, FRONT]} to={[5.6 + (i - 1) * 0.3, 4.55 - (i % 2) * 0.45, FRONT]} sag={0.45 + i * 0.08} />
+            <Cable from={[-6.3 + (i - 1) * 0.3, 4.55 - (i % 2) * 0.45, FRONT]} to={[0.6 + (i - 1) * 0.3, 4.75 - (i % 2) * 0.45, FRONT]} sag={0.4 + i * 0.08} />
+            <Cable from={[0.6 + (i - 1) * 0.3, 4.75 - (i % 2) * 0.45, FRONT]} to={[6.4 + (i - 1) * 0.3, 4.55 - (i % 2) * 0.45, FRONT]} sag={0.45 + i * 0.08} />
           </group>
         ))}
-        <Cable from={[0.6, 4.1, FRONT]} to={[0.42, 3.0, 2.0]} sag={0.25} r={0.01} />
-        <Cable from={[5.6, 4.0, FRONT]} to={[3.9, 2.9, 1.9]} sag={0.3} r={0.01} />
-        <Cable from={[-5.5, 4.0, FRONT]} to={[-2.6, 2.6, 2.1]} sag={0.35} r={0.01} />
-        <Cable from={[-5.5, 4.2, FRONT]} to={[-6.0, 4.3, FRONT + 0.05]} sag={0.03} />
-        <Cable from={[5.6, 4.2, FRONT]} to={[6.0, 4.35, FRONT + 0.05]} sag={0.03} />
+        <Cable from={[0.6, 4.1, FRONT]} to={[0.3, 2.4, 2.1]} sag={0.25} r={0.01} />
+        <Cable from={[6.4, 4.0, FRONT]} to={[4.45, 2.9, 1.9]} sag={0.3} r={0.01} />
+        <Cable from={[-6.3, 4.0, FRONT]} to={[-2.4, 2.1, 2.2]} sag={0.35} r={0.01} />
+        <Cable from={[-6.3, 4.2, FRONT]} to={[-6.8, 4.3, FRONT + 0.05]} sag={0.03} />
+        <Cable from={[6.4, 4.2, FRONT]} to={[6.8, 4.35, FRONT + 0.05]} sag={0.03} />
         <StreetLamp p={[-2.9, SIDEWALK, FRONT]} r={Math.PI / 2} />
         <StreetLamp p={[3.3, SIDEWALK, FRONT]} r={Math.PI / 2} />
-        <Bunting from={[-3.6, 2.5, 2.5]} to={[-2.9, 2.5, FRONT]} n={10} sag={0.25} />
+        <Bunting from={[-3.25, 2.5, 2.5]} to={[-2.9, 2.5, FRONT]} n={10} sag={0.25} />
         <Bunting from={[1.72, 2.5, 2.5]} to={[3.3, 2.5, FRONT]} n={10} sag={0.25} />
-        <Gerobak p={[-1.7, SIDEWALK, FRONT]} r={Math.PI / 2} />
+        <group position={[2.1, SIDEWALK, 2.15]} scale={0.8}>
+          <Gerobak p={[0, 0, 0]} r={0} />
+        </group>
         <Bench p={[2.1, SIDEWALK, FRONT]} r={Math.PI} />
         <Scooter p={[4.2, SIDEWALK, FRONT]} r={0.3} color="#2f6fdf" />
         <Scooter p={[4.75, SIDEWALK, FRONT]} r={0.3} />
@@ -785,7 +787,7 @@ export function CityScene() {
         <RoadSign p={[BX + RW + 0.25, SIDEWALK, 0.05]} r={-Math.PI / 2} kind="bus" />
         <RoadSign p={[-BX - RW - 0.25, SIDEWALK, -2.0]} r={Math.PI / 2} />
         <Billboard p={[-BX - RW - 0.45, SIDEWALK, BZ0 - RW - 0.45]} r={-Math.PI * 0.75} text="KOPI GAYO" sub="Asli dataran tinggi Aceh" />
-        <Billboard p={[BX + RW + 0.6, SIDEWALK, -3.9]} r={Math.PI / 2} text="BANDA ACEH" sub="Serambi Mekkah" />
+        <Billboard p={[BX + RW + 0.45, SIDEWALK, -3.9]} r={Math.PI / 4} text="SEMOGA BISA S2 KE LN" sub="Aamiin" />
         <FruitStall p={[-4.4, SIDEWALK, BZ0 - RW - 0.42]} />
         {[-2.5, -2.05, -1.6].map((x) => (
           <Scooter key={x} p={[x, SIDEWALK, BZ0 - RW - 0.45]} r={Math.PI / 2 + 0.35} color={x === -2.05 ? '#2f6fdf' : x === -1.6 ? '#1d1d1d' : '#e2402f'} />

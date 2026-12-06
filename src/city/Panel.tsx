@@ -32,6 +32,7 @@ import {
   type LucideIcon,
 } from 'lucide-react';
 import { useCity, type Lang, type SpotId } from './store';
+import { Portrait } from './Portrait';
 import {
   ABOUT,
   AI_WORKS,
@@ -289,18 +290,7 @@ function About() {
   return (
     <Stagger>
       <Item className="flex items-center gap-4">
-        <div className="h-20 w-20 shrink-0 overflow-hidden rounded-2xl ring-4 ring-white shadow-md">
-          <Img
-            src={ABOUT.photo}
-            alt="Akbar Permana"
-            className="h-full w-full object-cover"
-            fallback={
-              <div className="grid h-full w-full place-items-center text-2xl font-black text-white" style={{ background: accent }}>
-                AP
-              </div>
-            }
-          />
-        </div>
+        <Portrait className="w-28 sm:w-32" />
         <div>
           <div className="text-lg font-black leading-tight text-[#2a2622]">Akbar Permana</div>
           <div className="text-sm text-[#6b5f55]">{UI.role[lang]}</div>
@@ -456,7 +446,7 @@ function Logo({ src, name, accent }: { src?: string; name: string; accent: strin
   );
 }
 
-function Timeline({ items, accent }: { items: { title: string; sub: string; when: string; logo?: string }[]; accent: string }) {
+function Timeline({ items, accent }: { items: { title: string; sub: string; when: string; logo?: string; desc?: string }[]; accent: string }) {
   return (
     <div className="relative space-y-2">
       <div className="absolute bottom-4 left-5 top-4 w-px bg-[#e3d5c3]" />
@@ -469,6 +459,7 @@ function Timeline({ items, accent }: { items: { title: string; sub: string; when
             <div className="mt-0.5 text-[11px] font-semibold uppercase tracking-wider" style={{ color: accent }}>
               {it.when}
             </div>
+            {it.desc && <p className="mt-1 text-[13px] leading-relaxed text-[#6b5f55]">{it.desc}</p>}
           </div>
         </Item>
       ))}
@@ -500,19 +491,24 @@ function Journey() {
       <SectionTitle icon={Briefcase} accent={accent}>
         {UI.experience[lang]}
       </SectionTitle>
-      <Timeline accent={accent} items={EXPERIENCE.map((e) => ({ title: e.role[lang], sub: e.org, when: e.when, logo: e.logo }))} />
+      <Timeline accent={accent} items={EXPERIENCE.map((e) => ({ title: e.role[lang], sub: e.org, when: e.when, logo: e.logo, desc: e.desc?.[lang] }))} />
       <SectionTitle icon={Presentation} accent={accent}>
         {UI.teaching[lang]}
       </SectionTitle>
-      <Timeline accent={accent} items={TEACHING.map((e) => ({ title: e.role[lang], sub: e.org, when: e.when, logo: e.logo }))} />
+      <Timeline accent={accent} items={TEACHING.map((e) => ({ title: e.role[lang], sub: e.org, when: e.when, logo: e.logo, desc: e.desc?.[lang] }))} />
       <SectionTitle icon={Trophy} accent={accent}>
         {UI.awards[lang]}
       </SectionTitle>
       <div className="grid gap-2 sm:grid-cols-2">
         {AWARDS.map((a) => (
-          <Item key={a.en} className="flex items-start gap-2 rounded-xl border border-[#eadfce] bg-white/70 p-2.5 text-sm text-[#5b4f45]">
+          <Item key={a.title.en} className="flex items-start gap-2.5 rounded-xl border border-[#eadfce] bg-white/70 p-2.5">
             <Award size={16} className="mt-0.5 shrink-0" style={{ color: accent }} />
-            {a[lang]}
+            <div className="min-w-0">
+              <div className="text-sm font-semibold leading-snug text-[#2a2622]">{a.title[lang]}</div>
+              <div className="text-xs text-[#6b5f55]">
+                {a.by} · <span style={{ color: accent }}>{a.when}</span>
+              </div>
+            </div>
           </Item>
         ))}
       </div>

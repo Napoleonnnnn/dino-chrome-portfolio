@@ -13,12 +13,12 @@ export interface Spot {
 }
 
 export const SPOTS: Record<SpotId, Spot> = {
-  about: { id: 'about', cam: [0.8, 3.6, 7.8], target: [-2.2, 1.3, 1.2] },
-  skills: { id: 'skills', cam: [3.4, 3.6, 7.6], target: [0.42, 1.4, 1.2] },
+  about: { id: 'about', cam: [0.3, 2.9, 6.9], target: [-1.95, 1.0, 1.3] },
+  skills: { id: 'skills', cam: [2.6, 2.9, 6.9], target: [0.3, 1.0, 1.3] },
   ai: { id: 'ai', cam: [0.4, 7.2, -13.6], target: [-4.6, 2.3, -3.4] },
-  iot: { id: 'iot', cam: [7.6, 4.0, 7.2], target: [3.9, 1.3, 0.6] },
+  iot: { id: 'iot', cam: [8.2, 4.0, 7.2], target: [4.45, 1.3, 0.6] },
   journey: { id: 'journey', cam: [4.0, 6.6, -13.2], target: [0, 1.6, -3.2] },
-  contact: { id: 'contact', cam: [9.0, 5.2, 3.6], target: [4.6, 2.2, -3.0] },
+  contact: { id: 'contact', cam: [10.0, 5.2, 3.6], target: [5.4, 2.2, -3.0] },
 };
 
 interface CityState {
@@ -39,7 +39,7 @@ const initialLang: Lang =
 
 export const useCity = create<CityState>((set) => ({
   lang: initialLang,
-  night: false,
+  night: true,
   autoRotate: true,
   hovered: null,
   selected: null,

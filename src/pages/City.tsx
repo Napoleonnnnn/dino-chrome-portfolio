@@ -3,9 +3,10 @@ import { Canvas } from '@react-three/fiber';
 import { PerformanceMonitor } from '@react-three/drei';
 import * as THREE from 'three';
 import { Moon, RotateCw, Sun } from 'lucide-react';
+import { Portrait } from '@/city/Portrait';
 import { CityScene, HOME } from '@/city/Scene';
 import { Panel, SECTION_ICON } from '@/city/Panel';
-import { AnimatePresence, motion } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { useCity, type SpotId } from '@/city/store';
 import { PLACES, UI } from '@/city/content';
 import { LOW_END } from '@/city/quality';
@@ -70,9 +71,14 @@ export default function City() {
       </Canvas>
 
       <header className={`pointer-events-none absolute left-0 top-0 p-4 pt-[max(1rem,env(safe-area-inset-top))] sm:p-7 ${ink}`}>
-        <p className="text-[11px] font-semibold uppercase tracking-[0.3em] opacity-60">{UI.place[lang]}</p>
-        <h1 className="mt-1 text-2xl font-black leading-none tracking-tight sm:text-4xl">Akbar Permana</h1>
-        <p className="mt-1.5 max-w-[15rem] text-sm opacity-70 sm:max-w-none">{UI.role[lang]}</p>
+        <div className="flex items-center gap-2.5 sm:gap-4">
+          <Portrait round className="w-11 sm:w-16" />
+          <div>
+            <p className="hidden text-[11px] font-semibold uppercase tracking-[0.3em] opacity-60 sm:block">{UI.place[lang]}</p>
+            <h1 className="text-xl font-black leading-none tracking-tight sm:mt-1 sm:text-4xl">Akbar Permana</h1>
+            <p className="mt-1.5 max-w-[10.5rem] text-[13px] leading-snug sm:text-sm opacity-70 sm:max-w-none">{UI.role[lang]}</p>
+          </div>
+        </div>
       </header>
 
       <div className="absolute right-3 top-3 z-30 flex gap-2 pt-[env(safe-area-inset-top)] sm:right-6 sm:top-6">
@@ -115,18 +121,6 @@ export default function City() {
           selected ? 'pointer-events-none translate-y-4 opacity-0 md:pointer-events-auto md:translate-y-0 md:pr-[calc(min(500px,42vw)+1rem)] md:opacity-100' : 'opacity-100'
         }`}
       >
-        <AnimatePresence>
-          {!selected && (
-            <motion.p
-              initial={{ opacity: 0, y: 6 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: 6 }}
-              className="rounded-full bg-[#2a2622]/70 px-3 py-1 text-[11px] font-medium text-white/90 backdrop-blur"
-            >
-              {UI.hint[lang]}
-            </motion.p>
-          )}
-        </AnimatePresence>
         <div
           className={`flex max-w-full gap-0.5 overflow-x-auto rounded-[1.4rem] p-1.5 shadow-2xl ring-1 backdrop-blur-xl [scrollbar-width:none] sm:gap-1 ${
             night ? 'bg-[#141a30]/75 ring-white/10' : 'bg-white/80 ring-black/5'
