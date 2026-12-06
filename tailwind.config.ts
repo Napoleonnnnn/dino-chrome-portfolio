@@ -15,6 +15,10 @@ export default {
       },
     },
     extend: {
+      screens: {
+        // Phones in landscape: little vertical room, so the game HUD goes compact.
+        short: { raw: "(max-height: 500px)" },
+      },
       fontFamily: {
         display: ["'Space Grotesk'", "sans-serif"],
         mono: ["'JetBrains Mono'", "monospace"],

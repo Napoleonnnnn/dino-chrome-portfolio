@@ -1,19 +1,24 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { prisma } from '../_lib/prisma';
-import { handleCors, requireAuth } from '../_lib/auth';
+import { prisma } from '../_lib/prisma.js';
+import { handleCors, requireAuth } from '../_lib/auth.js';
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
-  if (handleCors(req, res)) return;
+  try {
+    if (handleCors(req, res)) return;
 
-  switch (req.method) {
-    case 'GET':
-      return getProjectConfigs(res);
-    case 'POST':
-      return upsertProjectConfig(req, res);
-    case 'DELETE':
-      return deleteProjectConfig(req, res);
-    default:
-      return res.status(405).json({ error: 'Method not allowed' });
+    switch (req.method) {
+      case 'GET':
+        return await getProjectConfigs(res);
+      case 'POST':
+        return await upsertProjectConfig(req, res);
+      case 'DELETE':
+        return await deleteProjectConfig(req, res);
+      default:
+        return res.status(405).json({ error: 'Method not allowed' });
+    }
+  } catch (error: unknown) {
+    console.error('Unhandled API Error:', error);
+    return res.status(500).json({ error: 'Internal Server Error' });
   }
 }
 

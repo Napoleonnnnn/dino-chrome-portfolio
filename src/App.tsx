@@ -2,8 +2,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import Index from "./pages/Index";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import NotFound from "./pages/NotFound";
 import CustomCursor from "./components/ui/CustomCursor";
 import { AuthProvider } from "./context/AuthContext";
@@ -13,6 +12,10 @@ import AdminLayout from "./pages/admin/AdminLayout";
 import JourneyManager from "./pages/admin/JourneyManager";
 
 import JourneyDetail from "./pages/JourneyDetail";
+import { lazy, Suspense } from "react";
+
+// The 3D city is code-split so three.js loads only where it is used.
+const City = lazy(() => import("./pages/City"));
 
 const queryClient = new QueryClient();
 
@@ -25,8 +28,16 @@ const App = () => (
       <AuthProvider>
         <BrowserRouter>
           <Routes>
-            <Route path="/" element={<Index />} />
             <Route path="/journey/:slug" element={<JourneyDetail />} />
+            <Route
+              path="/"
+              element={
+                <Suspense fallback={<div className="fixed inset-0 bg-[#ece6e0]" />}>
+                  <City />
+                </Suspense>
+              }
+            />
+            <Route path="/city" element={<Navigate to="/" replace />} />
             
             {/* Admin Routes */}
             <Route path="/admin/login" element={<Login />} />
