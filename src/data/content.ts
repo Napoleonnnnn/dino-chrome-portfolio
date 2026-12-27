@@ -35,8 +35,6 @@ export const CONTENT = {
         { k: 'Research', v: '2 IEEE conference papers, 1 as first author', note: '2 journal papers in progress' },
         { k: 'Focus', v: 'Computer vision · ML evaluation · MLOps' },
       ],
-      cv: 'Download CV',
-      email: 'Email me',
       photoAlt: 'Portrait of Akbar Permana',
     },
     journals: 'Also in progress: 2 journal papers.',
