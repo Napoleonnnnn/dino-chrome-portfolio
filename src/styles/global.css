@@ -87,15 +87,6 @@
   .anim img[data-r='img'] { clip-path: none; transform: none; transition: none; }
 }
 
-/* The little pixel dino in the hero hops now and then, like the offline game. */
-.dino-hop { animation: dino-hop 4.5s cubic-bezier(0.3, 0, 0.5, 1) 3s infinite; }
-@keyframes dino-hop {
-  0%, 84%, 100% { transform: translateY(0); }
-  90% { transform: translateY(-14px); }
-  96% { transform: translateY(0); }
-}
-@media (prefers-reduced-motion: reduce) { .dino-hop { animation: none; } }
-
 /* Caret for the typed name in the hero */
 .type-caret {
   display: inline-block;
