@@ -34,7 +34,7 @@ export const CONTENT = {
         { k: 'Studying', v: 'B.Eng. Computer Engineering, Universitas Syiah Kuala', note: 'GPA 3.83 / 4' },
         { k: 'Engineering', v: 'Software · IoT · Embedded systems' },
         { k: 'Focus', v: 'Computer vision · ML evaluation · MLOps' },
-        { k: 'Research', v: '2 IEEE conference papers', note: '+2 journal papers in progress' },
+        { k: 'Research', v: '2 IEEE conference papers' },
       ],
       photoAlt: 'Portrait of Akbar Permana',
     },
