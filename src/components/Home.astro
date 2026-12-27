@@ -213,7 +213,7 @@ const sectionHead = 'flex items-baseline gap-4 md:block';
         <div data-r>
           <p class={`mb-2 ${label}`}>{t.impact.meta}</p>
           <h3 class="m-0 mb-3 font-serif text-[clamp(23px,2.4vw,28px)] leading-[1.25] font-normal">
-            <CertLink img={CERTS.innovillage} alt={t.impact.certAlt} class="underline decoration-1 underline-offset-[6px]">{t.impact.title}<span aria-hidden="true" class="ml-1 align-[0.15em] text-[0.55em] text-muted">↗</span></CertLink>
+            <a href={t.impact.href} target="_blank" rel="noopener" class="underline decoration-rule decoration-dotted decoration-1 underline-offset-[6px] hover:text-accent hover:decoration-accent">{t.impact.title}<span aria-hidden="true" class="ml-1 align-[0.15em] text-[0.55em] text-muted">↗</span></a>
           </h3>
           <p class="m-0 text-ink-2">{t.impact.body}</p>
         </div>
