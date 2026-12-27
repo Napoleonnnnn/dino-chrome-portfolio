@@ -137,9 +137,9 @@ export const CONTENT = {
     awards: {
       label: 'Awards',
       items: [
-        { text: 'Finalist, Asia Agrokomplex Student Competition', year: '2026', cert: 'agrokomplex' },
-        { text: 'Top 180 nationwide, Telkom InnoVillage (funded)', year: '2025', cert: 'innovillage' },
-        { text: '1st place, High School Informatics Olympiad', year: '2023', cert: 'olympiad' },
+        { text: 'Finalist, Asia Agrokomplex Student Competition (OAASC)', level: 'International', year: '2026', cert: 'agrokomplex' },
+        { text: 'Top 180, Telkom InnoVillage (funded)', level: 'National', year: '2025', cert: 'innovillage' },
+        { text: '1st place, High School Informatics Olympiad', level: 'Regency', year: '2023', cert: 'olympiad' },
       ],
     },
     footer: { line: ['Supervising, hiring,', 'or just ', 'curious?'], cv: 'CV' },

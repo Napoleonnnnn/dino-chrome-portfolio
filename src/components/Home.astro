@@ -308,7 +308,7 @@ const sectionHead = 'flex items-baseline gap-4 md:block';
                   <CertLink img={CERTS[it.cert]} alt={it.text} class="underline">
                     {it.text}
                   </CertLink>
-                  <span class="mt-0.5 block text-[12.5px] text-muted tabular-nums">{it.year}</span>
+                  <span class="mt-0.5 block text-[12.5px] text-muted tabular-nums"><span class="font-semibold uppercase tracking-[0.06em] text-accent">{it.level}</span> · {it.year}</span>
                 </li>
               ))
             }
