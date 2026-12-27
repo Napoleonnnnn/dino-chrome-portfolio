@@ -52,8 +52,9 @@ const sectionHead = 'flex items-baseline gap-4 md:block';
 
 <div class="mx-auto max-w-[1120px] px-5 sm:px-8">
   <main>
-    <div class="pt-10 pb-8 sm:pt-14 sm:pb-10">
-      <h1 class="m-0 font-serif text-[clamp(72px,21vw,148px)] leading-[0.92] font-normal tracking-[-0.03em]" aria-label="Akbar Permana">
+    <section class="border-b border-ink pt-10 pb-12 sm:pt-14 md:grid md:grid-cols-3 md:gap-x-10 md:pb-16">
+      <div class="pb-8 sm:pb-10 md:col-span-2 md:row-start-1">
+  <h1 class="m-0 font-serif text-[clamp(72px,21vw,148px)] leading-[0.92] font-normal tracking-[-0.03em]" aria-label="Akbar Permana">
         <span class="relative block" aria-hidden="true"
           ><span class="invisible">Akbar</span><span class="absolute inset-0 whitespace-nowrap" data-type-line>Akbar</span></span
         >
@@ -61,9 +62,7 @@ const sectionHead = 'flex items-baseline gap-4 md:block';
           ><span class="invisible">Permana</span><span class="absolute inset-0 whitespace-nowrap" data-type-line>Permana</span></span
         >
       </h1>
-    </div>
-
-    <section class="grid gap-8 border-b border-ink pb-12 md:grid-cols-3 md:gap-10 md:pb-16">
+      </div>
       <Image
         src={portrait}
         alt={t.hero.photoAlt}
@@ -73,9 +72,9 @@ const sectionHead = 'flex items-baseline gap-4 md:block';
         fetchpriority="high"
         data-r="img"
         data-hero
-        class="hidden aspect-[4/5] w-full object-cover object-[50%_20%] saturate-[.9] md:block"
+        class="hidden aspect-[4/5] w-full object-cover object-[50%_20%] saturate-[.9] md:col-start-3 md:row-span-2 md:row-start-1 md:block md:self-end"
       />
-      <div class="flex flex-col justify-between gap-8 md:col-span-2">
+      <div class="flex flex-col gap-8 md:col-span-2 md:row-start-2 md:gap-10">
         <p data-r data-hero class="m-0 font-serif text-[clamp(26px,3.2vw,36px)] leading-[1.2] tracking-[-0.01em]">
           {t.hero.statement[0]}<em class="text-accent">{t.hero.statement[1]}</em>{t.hero.statement[2]}
         </p>
