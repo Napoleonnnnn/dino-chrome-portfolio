@@ -89,14 +89,25 @@
 
 /* Caret for the typed name in the hero */
 .type-caret {
+  /* Zero-height inline box so the caret never changes the line's height;
+     the visible bar is drawn by ::before, hanging up from the baseline. */
+  position: relative;
   display: inline-block;
   width: 0.05em;
-  height: 0.78em;
+  height: 0;
   margin-left: 0.04em;
-  background: var(--color-accent);
   vertical-align: baseline;
   animation: caret-blink 1s steps(1) infinite;
   transition: opacity 0.4s ease;
+}
+.type-caret::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 0.78em;
+  background: var(--color-accent);
 }
 .type-caret-done { opacity: 0; }
 @keyframes caret-blink { 50% { opacity: 0; } }
