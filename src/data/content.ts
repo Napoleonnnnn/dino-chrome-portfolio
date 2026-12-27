@@ -122,7 +122,7 @@ export const CONTENT = {
     teaching: {
       label: 'Teaching',
       items: [
-        { text: 'Python Programming Laboratory Assistant', year: '2024–2026' },
+        { text: 'Python Programming Teaching Assistant', year: '2024–2026' },
         { text: 'Digital Logic Laboratory Assistant', year: '2025' },
         { text: 'Calculus I Tutor', year: '2024' },
         { text: 'Academic Mentor, 15 first-year students', year: '2024–2026' },
