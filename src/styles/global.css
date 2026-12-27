@@ -87,12 +87,6 @@
   .anim img[data-r='img'] { clip-path: none; transform: none; transition: none; }
 }
 
-/* A calm signal trace under the hero portrait: two waves drifting at different speeds. */
-.wave-drift { animation: wave-drift 9s linear infinite; }
-.wave-slow { animation-duration: 14s; }
-@keyframes wave-drift { to { transform: translateX(-50%); } }
-@media (prefers-reduced-motion: reduce) { .wave-drift { animation: none; } }
-
 /* Caret for the typed name in the hero */
 .type-caret {
   display: inline-block;
