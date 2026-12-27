@@ -77,7 +77,7 @@ const sectionHead = 'flex items-baseline gap-4 md:block';
         />
       </div>
       <div class="flex flex-col gap-8 md:contents">
-        <p data-r data-hero class="m-0 self-end font-serif md:col-span-2 md:row-start-2 text-[clamp(26px,3.2vw,36px)] leading-[1.2] tracking-[-0.01em]">
+        <p data-r data-hero data-after-name class="m-0 self-end font-serif md:col-span-2 md:row-start-2 text-[clamp(26px,3.2vw,36px)] leading-[1.2] tracking-[-0.01em]">
           {t.hero.statement[0]}<em class="key-phrase text-accent">{t.hero.statement[1]}</em>{t.hero.statement[2]}
         </p>
         <div class="grid grid-cols-[40%_minmax(0,1fr)] gap-4 md:col-span-3 md:row-start-3 md:mt-12 md:block">
@@ -354,6 +354,8 @@ const sectionHead = 'flex items-baseline gap-4 md:block';
       await sleep(220);
       await erase(1, 2);
       await type(1, 'rmana');
+      (window as any).__nameTyped = true;
+      document.dispatchEvent(new Event('name-typed'));
       await sleep(2200);
       caret.classList.add('type-caret-done');
       setTimeout(() => caret.remove(), 400);
@@ -398,7 +400,7 @@ const sectionHead = 'flex items-baseline gap-4 md:block';
     const revealObs = new IntersectionObserver(
       (entries) => {
         const entering = entries.filter((e) => e.isIntersecting).map((e) => e.target as HTMLElement);
-        entering.forEach((el, i) => {
+        entering.filter((el) => !el.hasAttribute('data-after-name')).forEach((el, i) => {
           const base = el.hasAttribute('data-hero') ? 350 : 0;
           el.style.transitionDelay = `${base + Math.min(i, 8) * 90}ms`;
           el.classList.add('in');
@@ -408,6 +410,18 @@ const sectionHead = 'flex items-baseline gap-4 md:block';
       { rootMargin: '0px 0px -8% 0px' },
     );
     document.querySelectorAll('[data-r]').forEach((el) => revealObs.observe(el));
+
+    // The hero statement (and its flip) waits until the typed name is finished.
+    const showAfterName = () =>
+      document.querySelectorAll<HTMLElement>('[data-after-name]').forEach((el) => {
+        el.style.transitionDelay = '0ms';
+        el.classList.add('in');
+      });
+    if ((window as any).__nameTyped) showAfterName();
+    else {
+      document.addEventListener('name-typed', showAfterName, { once: true });
+      setTimeout(showAfterName, 4000);
+    }
 
     // Section rules draw in when the bottom of the section comes into view.
     const lineObs = new IntersectionObserver(

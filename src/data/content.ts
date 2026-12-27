@@ -19,7 +19,7 @@ const VENUE = 'Presented, 4th ICoABCD 2026 (IEEE), Yogyakarta';
 export const CONTENT = {
   en: {
     meta: {
-      title: 'Akbar Permana: Computer Engineer, Computer Vision',
+      title: 'Akbar Permana',
       description:
         'Computer engineering student at Universitas Syiah Kuala working on reliable computer vision: shortcut learning, data leakage and model deployment.',
     },
