@@ -79,7 +79,7 @@ const sectionHead = 'flex items-baseline gap-4 md:block';
         <p data-r data-hero class="m-0 font-serif text-[clamp(26px,3.2vw,36px)] leading-[1.2] tracking-[-0.01em]">
           {t.hero.statement[0]}<em class="text-accent">{t.hero.statement[1]}</em>{t.hero.statement[2]}
         </p>
-        <div class="flex items-start gap-4 md:block">
+        <div class="grid grid-cols-[40%_minmax(0,1fr)] gap-4 md:block">
         <Image
           src={portrait}
           alt=""
@@ -88,12 +88,12 @@ const sectionHead = 'flex items-baseline gap-4 md:block';
           loading="eager"
           data-r
           data-hero
-          class="block aspect-[4/5] w-[40%] shrink-0 object-cover object-[50%_20%] saturate-[.9] md:hidden"
+          class="row-span-2 block h-full min-h-0 w-full object-cover object-[50%_20%] saturate-[.9] md:hidden"
         />
-        <dl class="m-0 grid min-w-0 flex-1 gap-4 text-[14px] sm:grid-cols-3 sm:gap-5">
+        <dl class="contents text-[14px] md:m-0 md:grid md:grid-cols-3 md:gap-5">
           {
-            t.hero.facts.map((f) => (
-              <div data-r data-hero class="border-t border-ink pt-2.5">
+            t.hero.facts.map((f, i) => (
+              <div data-r data-hero class:list={['border-t border-ink pt-2.5', i === 2 && 'col-span-2 md:col-span-1']}>
                 <dt class="mb-1 text-[11px] uppercase tracking-[0.08em] text-muted">{f.k}</dt>
                 <dd class="m-0">{f.v}</dd>
                 {'note' in f && <dd class="m-0 mt-1 text-[12px] text-muted">{f.note}</dd>}
