@@ -37,7 +37,7 @@ let keyIndex = 0;
 const keyWords = t.hero.statement[1].split(' ').map((w) => ({ chars: [...w].map((c) => ({ c, i: keyIndex++ })) }));
 ---
 
-<header id="top" class="sticky top-0 z-40 border-b border-ink bg-paper/95 backdrop-blur-sm">
+<header id="top" data-header class="sticky top-0 z-40 border-b border-ink bg-paper/95 backdrop-blur-sm transition-transform duration-300 ease-out">
   <span data-progress class="pointer-events-none absolute bottom-[-1px] left-0 h-[2px] w-full origin-left scale-x-0 bg-accent" aria-hidden="true"></span>
   <nav
     class="flex items-center justify-between gap-3 px-5 py-4 sm:py-5 text-[13px] uppercase tracking-[0.06em] sm:px-10"
@@ -398,7 +398,15 @@ const keyWords = t.hero.statement[1].split(' ').map((w) => ({ chars: [...w].map(
   // Header progress bar and the active nav link.
   const bar = document.querySelector<HTMLElement>('[data-progress]');
   const navLinks = [...document.querySelectorAll<HTMLAnchorElement>('[data-nav]')];
+  // The header slides away while scrolling down and comes back on any scroll up.
+  const header = document.querySelector<HTMLElement>('[data-header]');
+  let lastY = scrollY;
   const onScroll = () => {
+    const y = scrollY;
+    if (header && Math.abs(y - lastY) > 4) {
+      header.style.transform = y > lastY && y > 120 ? 'translateY(-100%)' : '';
+      lastY = y;
+    }
     const max = html.scrollHeight - innerHeight;
     if (bar) bar.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
     // The contact footer is too short to reach the middle of the screen, so mark it at the bottom.
