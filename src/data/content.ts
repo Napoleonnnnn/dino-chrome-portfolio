@@ -32,7 +32,7 @@ export const CONTENT = {
       ],
       facts: [
         { k: 'Studying', v: 'B.Eng. Computer Engineering, Universitas Syiah Kuala', note: 'GPA 3.83 / 4' },
-        { k: 'Research', v: '2 IEEE conference papers, 1 as first author', note: '2 journal papers in progress' },
+        { k: 'Research', v: '2 IEEE papers (1 first-author)', note: '+2 journal papers in progress' },
         { k: 'Focus', v: 'Computer vision · ML evaluation · MLOps' },
         { k: 'Engineering', v: 'Software · IoT · Embedded systems' },
       ],
