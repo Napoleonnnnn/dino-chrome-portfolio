@@ -63,7 +63,7 @@ const sectionHead = 'flex items-baseline gap-4 md:block';
         >
       </h1>
       </div>
-      <div class="hidden md:col-start-3 md:row-span-2 md:row-start-1 md:flex md:flex-col md:gap-4">
+      <div class="hidden md:col-start-3 md:row-span-2 md:row-start-1 md:block">
         <Image
           src={portrait}
           alt={t.hero.photoAlt}
@@ -75,18 +75,12 @@ const sectionHead = 'flex items-baseline gap-4 md:block';
           data-hero
           class="block aspect-[4/5] w-full object-cover object-[50%_20%] saturate-[.9]"
         />
-        <ul data-r data-hero class="m-0 grid list-none grid-cols-2 gap-x-4 border-t border-ink p-0 text-[13px] font-medium uppercase tracking-[0.06em]">
-          <li class="border-b border-rule"><a class="flex justify-between py-2.5 hover:text-accent" href={mail}>Email <span aria-hidden="true">↗</span></a></li>
-          <li class="border-b border-rule"><a class="flex justify-between py-2.5 hover:text-accent" href={LINKS.linkedin} target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a></li>
-          <li class="border-b border-rule"><a class="flex justify-between py-2.5 hover:text-accent" href={LINKS.github} target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></li>
-          <li class="border-b border-rule"><a class="flex justify-between py-2.5 text-accent hover:text-ink" href={LINKS.cv} download>CV <span aria-hidden="true">↓</span></a></li>
-        </ul>
       </div>
-      <div class="flex flex-col gap-8 md:col-span-2 md:row-start-2 md:gap-10">
-        <p data-r data-hero class="m-0 font-serif text-[clamp(26px,3.2vw,36px)] leading-[1.2] tracking-[-0.01em]">
+      <div class="flex flex-col gap-8 md:contents">
+        <p data-r data-hero class="m-0 self-end font-serif md:col-span-2 md:row-start-2 text-[clamp(26px,3.2vw,36px)] leading-[1.2] tracking-[-0.01em]">
           {t.hero.statement[0]}<em class="text-accent">{t.hero.statement[1]}</em>{t.hero.statement[2]}
         </p>
-        <div class="grid grid-cols-[40%_minmax(0,1fr)] gap-4 md:block">
+        <div class="grid grid-cols-[40%_minmax(0,1fr)] gap-4 md:col-span-3 md:row-start-3 md:mt-12 md:block">
         <Image
           src={portrait}
           alt=""
