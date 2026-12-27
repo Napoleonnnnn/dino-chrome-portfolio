@@ -100,7 +100,7 @@ export const CONTENT = {
       },
     ],
     impact: {
-      meta: 'Project lead · Funded by Telkom Indonesia · InnoVillage 2025, Top 180',
+      meta: 'Project lead · Funded by Telkom Indonesia · InnoVillage 2025, Disability category, Top 180',
       title: 'Smart Kecapi: helping deaf and blind musicians tune and play a traditional Acehnese instrument',
       body: 'I led the R&D of an auto-tuner with Museum Aceh so deaf and blind musicians can play the kecapi on their own: visual feedback for players who cannot hear the pitch, audio and haptic feedback for players who cannot see the display, with 90% tuning accuracy.',
       href: 'https://www.instagram.com/p/DZHVX-IkyOf/?img_index=5',
