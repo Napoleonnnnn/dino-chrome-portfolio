@@ -10,6 +10,14 @@ import figFish from '../assets/fig-fish-heads.png';
 const FIGS = { sheep: figSheep, fish: figFish };
 import CertLink from './CertLink.astro';
 import HeroSelect from './HeroSelect.astro';
+import cvPage from '../assets/cv-page.png';
+
+const ICONS = {
+  research: '<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 12h5M10 15h5M10 18h3"/>',
+  experience: '<path d="M9 8l-4 4 4 4"/><path d="M15 8l4 4-4 4"/><path d="M13 6l-2 12"/>',
+  projects: '<rect x="7" y="7" width="10" height="10" rx="1"/><path d="M10 10h4v4h-4z"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/>',
+  cv: '<path d="M12 4v11"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M5 19h14"/>',
+};
 import { CONTENT, LINKS, type Lang } from '../data/content';
 import type { ImageMetadata } from 'astro';
 
@@ -68,9 +76,15 @@ const sectionHead = 'flex items-baseline gap-4 md:block';
         <HeroSelect
           slots={[
             { key: 'me', img: portrait, alt: t.hero.photoAlt, position: '50% 20%', ...t.hero.select.me },
-            { key: 'research', img: figSheep, alt: t.papers[0].figAlt, contain: true, ...t.hero.select.research },
-            { key: 'kecapi', img: kecapiTeam, alt: t.impact.photoAlt, ...t.hero.select.kecapi },
-            { key: 'elexea', img: elexeaProduct, alt: t.elexea.photoAlt, ...t.hero.select.elexea },
+            { key: 'research', img: figSheep, alt: t.papers[0].figAlt, contain: true, icon: ICONS.research, ...t.hero.select.research },
+            {
+              key: 'experience',
+              icon: ICONS.experience,
+              card: t.jobs.map((j) => ({ title: j.org, sub: `${j.role} · ${j.when.split(' · ')[0]}` })),
+              ...t.hero.select.experience,
+            },
+            { key: 'projects', img: kecapiTeam, alt: t.impact.photoAlt, icon: ICONS.projects, ...t.hero.select.projects },
+            { key: 'cv', img: cvPage, alt: 'First page of the CV', contain: true, icon: ICONS.cv, download: true, ...t.hero.select.cv },
           ]}
         />
       </div>
