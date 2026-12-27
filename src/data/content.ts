@@ -124,8 +124,8 @@ export const CONTENT = {
       items: [
         { text: 'Python Programming Teaching Assistant', year: '2025–2026' },
         { text: 'Digital Logic Laboratory Assistant', year: '2025' },
-        { text: 'Calculus 1 Tutor', year: '2024' },
-        { text: 'Mentor to 15 first-year students, UP3AI', year: '2024–2026' },
+        { text: 'Calculus I Tutor', year: '2024' },
+        { text: 'Academic Mentor, 15 first-year students', year: '2024–2026' },
       ],
     },
     certs: {
