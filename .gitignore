@@ -27,3 +27,6 @@ dist-ssr
 .env
 
 /generated/prisma
+
+# Raw material for the portfolio (photos, PDFs, screenshots); Claude moves what is used into the site
+/bahan-portfolio/

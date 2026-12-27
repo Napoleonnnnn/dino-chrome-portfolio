@@ -1,0 +1,53 @@
+---
+import '../styles/global.css';
+import { getImage } from 'astro:assets';
+import portrait from '../assets/portrait.jpg';
+import type { Lang } from '../data/content';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+}
+
+const { lang, title, description } = Astro.props;
+const site = Astro.site ?? new URL('https://napoleonn.my.id');
+const canonical = new URL(Astro.url.pathname, site).href;
+const og = await getImage({ src: portrait, width: 1200, format: 'jpg' });
+const ogUrl = new URL(og.src, site).href;
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#f4f1ea" />
+    <meta property="og:type" content="profile" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogUrl} />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline>
+      // Turn on scroll animations before first paint, unless the visitor prefers less motion.
+      // If the page script never runs, show everything after 3 s.
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('anim');
+        setTimeout(function () {
+          if (!window.__reveal) document.documentElement.classList.remove('anim');
+        }, 3000);
+      }
+    </script>
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

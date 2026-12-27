@@ -64,7 +64,7 @@ export const ABOUT = {
   photo: IMG('me.jpg'),
   facts: [
     { id: 'Semester 7 · USK', en: '7th semester · USK' },
-    { id: 'IPK 3,81/4', en: 'GPA 3.81/4' },
+    { id: 'IPK 3,83/4', en: 'GPA 3.83/4' },
     { id: 'Tugas akhir: computer vision', en: 'Thesis: computer vision' },
     { id: 'Terbuka untuk riset & magang', en: 'Open to research & internships' },
   ],
@@ -207,7 +207,7 @@ export const EDUCATION: { school: string; degree: T; when: string; note?: T; log
     school: 'Universitas Syiah Kuala',
     degree: { id: 'S1 Teknik Komputer', en: 'B.Eng. Computer Engineering' },
     when: '2023 – 2027',
-    note: { id: 'Fokus computer vision · IPK 3,81/4', en: 'Focused on computer vision · GPA 3.81/4' },
+    note: { id: 'Fokus computer vision · IPK 3,83/4', en: 'Focused on computer vision · GPA 3.83/4' },
     logo: IMG('logo-usk.png'),
   },
   { school: 'MAN 4 Pidie', degree: { id: 'MIPA', en: 'Natural Sciences' }, when: '2020 – 2023', logo: IMG('logo-man4pidie.png') },

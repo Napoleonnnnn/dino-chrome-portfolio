@@ -1,0 +1,430 @@
+---
+import { Image } from 'astro:assets';
+import portrait from '../assets/portrait.jpg';
+import kecapiTeam from '../assets/kecapi-team.jpg';
+import elexeaProduct from '../assets/elexea-product.jpg';
+import elexeaInside from '../assets/elexea-inside.jpg';
+import elexeaDash from '../assets/elexea-dashboard.jpg';
+import figSheep from '../assets/fig-sheep-gradcam.png';
+import figFish from '../assets/fig-fish-heads.png';
+const FIGS = { sheep: figSheep, fish: figFish };
+import CertLink from './CertLink.astro';
+import { CONTENT, LINKS, type Lang } from '../data/content';
+import type { ImageMetadata } from 'astro';
+
+// Every certificate image in src/assets/certs, keyed by file name.
+const certFiles = import.meta.glob<{ default: ImageMetadata }>('../assets/certs/*.jpg', { eager: true });
+const CERTS: Record<string, ImageMetadata> = Object.fromEntries(
+  Object.entries(certFiles).map(([path, mod]) => [path.split('/').pop()!.replace('.jpg', ''), mod.default]),
+);
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = CONTENT[lang];
+const mail = `mailto:${LINKS.email}`;
+
+const label = 'text-[12px] uppercase tracking-[0.08em] text-muted';
+const sectionGrid = 'scroll-mt-20 grid gap-6 border-b border-ink py-10 md:grid-cols-4 md:gap-8 md:py-14';
+const bigNum = 'font-serif text-[44px] leading-none text-accent md:text-[64px]';
+const sectionName = 'm-0 text-[13px] font-semibold uppercase tracking-[0.08em] md:mt-2';
+const sectionHead = 'flex items-baseline gap-4 md:block';
+---
+
+<header id="top" class="sticky top-0 z-40 border-b border-ink bg-paper/95 backdrop-blur-sm">
+  <span data-progress class="pointer-events-none absolute bottom-[-1px] left-0 h-[2px] w-full origin-left scale-x-0 bg-accent" aria-hidden="true"></span>
+  <nav
+    class="flex items-center justify-between gap-3 px-5 py-4 sm:py-5 text-[13px] uppercase tracking-[0.06em] sm:px-10"
+    aria-label="Main"
+  >
+    <a href="#top" class="font-semibold hover:text-accent">Akbar Permana</a>
+    <div class="flex items-center gap-x-6">
+      <a data-nav class="hidden transition-colors hover:text-accent md:inline" href="#research">{t.nav.research}</a>
+      <a data-nav class="hidden transition-colors hover:text-accent md:inline" href="#experience">{t.nav.experience}</a>
+      <a data-nav class="hidden transition-colors hover:text-accent md:inline" href="#impact">{t.nav.impact}</a>
+      <a data-nav class="transition-colors hover:text-accent" href="#contact">{t.nav.contact}</a>
+    </div>
+  </nav>
+</header>
+
+<div class="mx-auto max-w-[1120px] px-5 sm:px-8">
+  <main>
+    <div class="pt-10 pb-8 sm:pt-14 sm:pb-10">
+      <h1 class="m-0 font-serif text-[clamp(72px,21vw,148px)] leading-[0.92] font-normal tracking-[-0.03em]" aria-label="Akbar Permana">
+        <span class="relative block" aria-hidden="true"
+          ><span class="invisible">Akbar</span><span class="absolute inset-0 whitespace-nowrap" data-type-line>Akbar</span></span
+        >
+        <span class="relative block italic text-accent" aria-hidden="true"
+          ><span class="invisible">Permana</span><span class="absolute inset-0 whitespace-nowrap" data-type-line>Permana</span></span
+        >
+      </h1>
+    </div>
+
+    <section class="grid gap-8 border-b border-ink pb-12 md:grid-cols-3 md:gap-10 md:pb-16">
+      <Image
+        src={portrait}
+        alt={t.hero.photoAlt}
+        widths={[400, 700, 1000]}
+        sizes="(min-width: 768px) 340px, 100vw"
+        loading="eager"
+        fetchpriority="high"
+        data-r="img"
+        data-hero
+        class="hidden aspect-[4/5] w-full object-cover object-[50%_20%] grayscale contrast-[1.05] md:block"
+      />
+      <div class="flex flex-col justify-between gap-8 md:col-span-2">
+        <p data-r data-hero class="m-0 font-serif text-[clamp(26px,3.2vw,36px)] leading-[1.2] tracking-[-0.01em]">
+          {t.hero.statement[0]}<em class="text-accent">{t.hero.statement[1]}</em>{t.hero.statement[2]}
+        </p>
+        <div class="flex items-start gap-4 md:block">
+        <Image
+          src={portrait}
+          alt=""
+          widths={[300, 500]}
+          sizes="40vw"
+          loading="eager"
+          data-r
+          data-hero
+          class="block aspect-[4/5] w-[40%] shrink-0 object-cover object-[50%_20%] grayscale contrast-[1.05] md:hidden"
+        />
+        <dl class="m-0 grid min-w-0 flex-1 gap-4 text-[14px] sm:grid-cols-3 sm:gap-5">
+          {
+            t.hero.facts.map((f) => (
+              <div data-r data-hero class="border-t border-ink pt-2.5">
+                <dt class="mb-1 text-[11px] uppercase tracking-[0.08em] text-muted">{f.k}</dt>
+                <dd class="m-0">{f.v}</dd>
+                {'note' in f && <dd class="m-0 mt-1 text-[12px] text-muted">{f.note}</dd>}
+              </div>
+            ))
+          }
+        </dl>
+        </div>
+        <div data-r data-hero class="flex flex-wrap gap-3 text-[14px] font-medium">
+          <a href={LINKS.cv} download class="bg-ink px-5 py-[11px] text-paper hover:bg-accent">{t.hero.cv}</a>
+          <a href={mail} class="border border-ink px-5 py-[11px] hover:border-accent hover:text-accent">{t.hero.email}</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="research" data-line class={sectionGrid} aria-labelledby="h-research">
+      <div data-r class={sectionHead}>
+        <p class={bigNum} aria-hidden="true">01</p>
+        <h2 id="h-research" class={sectionName}>{t.sections.research}</h2>
+      </div>
+      <div class="flex flex-col gap-10 md:col-span-3">
+        {
+          t.papers.map((p) => (
+            <article data-r class="grid gap-6 lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-10">
+              <div>
+              <p class={`mb-2 ${label}`}>
+                {p.role} · <span class="hidden sm:inline">{p.venue.split(', ')[0]}, </span>{p.venue.split(', ')[1]}<span class="hidden sm:inline">, {p.venue.split(', ')[2]}</span> · {p.status}
+              </p>
+              <h3 class="m-0 mb-2 font-serif text-[clamp(22px,2.4vw,28px)] leading-[1.25] font-normal">
+                <CertLink img={CERTS[p.cert]} alt={`${t.authorCert}: ${p.title}`} class="underline decoration-1 underline-offset-[6px]">{p.title}<span aria-hidden="true" class="ml-1 align-[0.15em] text-[0.55em] text-muted">↗</span></CertLink>
+              </h3>
+              <p class="mb-3 text-[14px] text-muted">
+                {p.authors.map((a, i) => (
+                  <>
+                    {a === 'A. Permana' ? <strong class="font-semibold text-ink">{a}</strong> : a}
+                    {i < p.authors.length - 1 ? ', ' : ''}
+                  </>
+                ))}
+              </p>
+              <p class="mb-3 max-w-[720px] text-ink-2">{p.finding}</p>
+              <ul class="hidden flex-wrap gap-2 text-[12.5px] sm:flex">
+                {p.tags.map((tag) => (
+                  <li class="border border-rule px-2.5 py-0.5 text-ink-2">{tag}</li>
+                ))}
+              </ul>
+              </div>
+              <figure data-r class="m-0 self-start">
+                <div class="border border-rule bg-white p-2">
+                  <Image src={FIGS[p.figure]} alt={p.figAlt} widths={[400, 700]} sizes="(min-width: 1024px) 300px, 90vw" class="block w-full" />
+                </div>
+                <figcaption class="mt-2 text-[12.5px] leading-snug text-muted">{p.figCaption}</figcaption>
+              </figure>
+            </article>
+          ))
+        }
+        <p data-r class="m-0 border-t border-rule pt-5 font-serif text-[20px] italic text-ink-2">{t.journals}</p>
+      </div>
+    </section>
+
+    <section id="experience" data-line class={sectionGrid} aria-labelledby="h-experience">
+      <div data-r class={sectionHead}>
+        <p class={bigNum} aria-hidden="true">02</p>
+        <h2 id="h-experience" class={sectionName}>{t.sections.experience}</h2>
+      </div>
+      <div class="flex flex-col gap-11 md:col-span-3">
+        {
+          t.jobs.map((j) => (
+            <article data-r>
+              <div class="mb-3.5 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+                <h3 class="m-0 font-serif text-[clamp(23px,2.4vw,28px)] leading-[1.2] font-normal">
+                  {j.href ? (
+                    <a href={j.href} target="_blank" rel="noopener" class="hover:text-accent">
+                      {j.org} <span aria-hidden="true">↗</span>
+                    </a>
+                  ) : (
+                    j.org
+                  )}{' '}
+                  <span class="mt-1 block font-sans text-[15px] text-muted sm:mt-0 sm:inline sm:text-[16px]"><span class="hidden sm:inline">· </span>{j.role}</span>
+                </h3>
+                <span class="w-full text-[14px] text-muted sm:w-auto">{j.when}</span>
+              </div>
+              {j.about && <p class="-mt-1.5 mb-4 text-[15px] text-muted">{j.about}</p>}
+              {j.stats.length > 0 && (
+                <ul class="mb-5 grid list-none grid-cols-3 gap-3 p-0 sm:gap-4">
+                  {j.stats.map((s) => (
+                    <li class="border-t-2 border-accent pt-2">
+                      <span class="block font-serif text-[clamp(30px,4vw,40px)] leading-none">{s.n}</span>
+                      <span class="mt-1 block text-[12px] leading-snug text-muted sm:text-[13px]">{s.l}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+              <ul class="m-0 flex max-w-[760px] list-disc flex-col gap-1.5 pl-5 text-ink-2 marker:text-accent">
+                {j.points.map((pt, i) => (
+                  <li data-r class={i > 1 ? 'hidden sm:list-item' : ''}>{pt}</li>
+                ))}
+              </ul>
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
+    <section id="impact" data-line class={sectionGrid} aria-labelledby="h-impact">
+      <div data-r class={sectionHead}>
+        <p class={bigNum} aria-hidden="true">03</p>
+        <h2 id="h-impact" class={sectionName}>{t.sections.impact}</h2>
+      </div>
+      <div class="flex flex-col gap-12 md:col-span-3">
+      <div class="grid items-start gap-8 lg:grid-cols-2">
+        <figure data-r="img" class="m-0">
+          <Image
+            src={kecapiTeam}
+            alt={t.impact.photoAlt}
+            widths={[500, 900, 1400]}
+            sizes="(min-width: 1024px) 400px, 100vw"
+            class="block aspect-[4/3] w-full object-cover"
+          />
+          <figcaption class="mt-2 hidden text-[13px] text-muted sm:block">{t.impact.caption}</figcaption>
+        </figure>
+        <div data-r>
+          <p class={`mb-2 ${label}`}>{t.impact.meta}</p>
+          <h3 class="m-0 mb-3 font-serif text-[clamp(23px,2.4vw,28px)] leading-[1.25] font-normal">
+            <CertLink img={CERTS.innovillage} alt={t.impact.certAlt} class="underline decoration-1 underline-offset-[6px]">{t.impact.title}<span aria-hidden="true" class="ml-1 align-[0.15em] text-[0.55em] text-muted">↗</span></CertLink>
+          </h3>
+          <p class="m-0 text-ink-2">{t.impact.body}</p>
+        </div>
+      </div>
+      <div class="grid items-start gap-8 border-t border-rule pt-12 lg:grid-cols-2">
+        <figure data-r="img" class="m-0">
+          <Image
+            src={elexeaProduct}
+            alt={t.elexea.photoAlt}
+            widths={[500, 900, 1400]}
+            sizes="(min-width: 1024px) 400px, 100vw"
+            class="block aspect-[4/3] w-full object-cover"
+          />
+          <div class="mt-2 grid grid-cols-2 gap-2">
+            <Image src={elexeaInside} alt={t.elexea.insideAlt} widths={[400, 800]} sizes="(min-width: 1024px) 200px, 50vw" class="block aspect-[4/3] w-full object-cover" />
+            <a href={t.elexea.href} target="_blank" rel="noopener" class="block border border-rule">
+              <Image src={elexeaDash} alt={t.elexea.dashAlt} widths={[400, 800]} sizes="(min-width: 1024px) 200px, 50vw" class="block aspect-[4/3] w-full object-cover object-left-top" />
+            </a>
+          </div>
+          <figcaption class="mt-2 hidden text-[13px] text-muted sm:block">{t.elexea.caption}</figcaption>
+        </figure>
+        <div data-r>
+          <p class={`mb-2 ${label}`}>{t.elexea.meta}</p>
+          <h3 class="m-0 mb-3 font-serif text-[clamp(23px,2.4vw,28px)] leading-[1.25] font-normal">
+            <a href={t.elexea.href} target="_blank" rel="noopener" class="underline decoration-1 underline-offset-[6px] decoration-rule decoration-dotted hover:text-accent hover:decoration-accent">{t.elexea.title}<span aria-hidden="true" class="ml-1 align-[0.15em] text-[0.55em] text-muted">↗</span></a>
+          </h3>
+          <p class="m-0 text-ink-2">{t.elexea.body}</p>
+        </div>
+      </div>
+      </div>
+    </section>
+
+    <section data-line class={sectionGrid} aria-labelledby="h-more">
+      <div data-r class={sectionHead}>
+        <p class={bigNum} aria-hidden="true">04</p>
+        <h2 id="h-more" class={sectionName}>{t.sections.more}</h2>
+      </div>
+      <div class="grid gap-8 text-[15px] sm:grid-cols-2 md:col-span-3 lg:grid-cols-3">
+        <div data-r>
+          <h3 class={`m-0 mb-2.5 font-normal ${label}`}>{t.teaching.label}</h3>
+          <ul class="m-0 flex list-none flex-col gap-1.5 p-0">
+            {t.teaching.items.map((it) => <li>{it}</li>)}
+          </ul>
+        </div>
+        <div data-r>
+          <h3 class={`m-0 mb-2.5 font-normal ${label}`}>{t.awards.label}</h3>
+          <ul class="m-0 flex list-none flex-col gap-1.5 p-0">
+            {
+              t.awards.items.map((it) => (
+                <li>
+                  <CertLink img={CERTS[it.cert]} alt={it.text} class="underline">
+                    {it.text}
+                  </CertLink>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+        <div data-r>
+          <h3 class={`m-0 mb-2.5 font-normal ${label}`}>{t.certs.label}</h3>
+          <ul class="m-0 flex list-none flex-col gap-1.5 p-0">
+            {
+              t.certs.items.map((it) =>
+                it.cert ? (
+                  <li>
+                    <CertLink img={CERTS[it.cert]} alt={it.text} class="underline" align="right">
+                      {it.text}
+                    </CertLink>
+                  </li>
+                ) : (
+                  <li>{it.text}</li>
+                ),
+              )
+            }
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact" class="scroll-mt-20 flex flex-wrap items-end justify-between gap-6 pt-12 pb-10 md:pt-16 md:pb-12">
+    <p data-r class="m-0 font-serif text-[clamp(36px,5vw,48px)] leading-[1.05] tracking-[-0.02em]">
+      {t.footer.line[0]}<br />{t.footer.line[1]}<em class="text-accent">{t.footer.line[2]}</em>
+    </p>
+    <div class="flex flex-wrap gap-5 text-[14px] font-medium uppercase tracking-[0.06em]">
+      <a data-r class="inline-block hover:text-accent" href={mail}>Email <span aria-hidden="true">↗</span></a>
+      <a data-r class="inline-block hover:text-accent" href={LINKS.linkedin} target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
+      <a data-r class="inline-block hover:text-accent" href={LINKS.github} target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+      <a data-r class="inline-block hover:text-accent" href={LINKS.cv} download>{t.footer.cv} <span aria-hidden="true">↓</span></a>
+    </div>
+  </footer>
+</div>
+
+<div class="border-t border-ink px-5 py-5 text-[12px] uppercase tracking-[0.06em] sm:px-10">
+  <p class="m-0">© 2026</p>
+</div>
+
+<script>
+  // Types the name once on load, with one typo that gets corrected.
+  // The full name is already in the HTML, so without JS (or with reduced motion) nothing changes.
+  const lines = [...document.querySelectorAll<HTMLElement>('[data-type-line]')];
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (lines.length === 2 && !reduce) {
+    const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+    const caret = document.createElement('span');
+    caret.className = 'type-caret';
+    const text = ['', ''];
+    const render = (line: number) => {
+      lines[line].textContent = text[line];
+      lines[line].append(caret);
+    };
+    const type = async (line: number, chars: string) => {
+      for (const c of chars) {
+        text[line] += c;
+        render(line);
+        await sleep(45 + Math.random() * 35);
+      }
+    };
+    const erase = async (line: number, n: number) => {
+      for (let k = 0; k < n; k++) {
+        text[line] = text[line].slice(0, -1);
+        render(line);
+        await sleep(25);
+      }
+    };
+    (async () => {
+      lines.forEach((l) => (l.textContent = ''));
+      await sleep(125);
+      await type(0, 'Akn');
+      await sleep(180);
+      await erase(0, 1);
+      await type(0, 'bar');
+      await sleep(150);
+      await type(1, 'Pemr');
+      await sleep(220);
+      await erase(1, 2);
+      await type(1, 'rmana');
+      await sleep(2200);
+      caret.classList.add('type-caret-done');
+      setTimeout(() => caret.remove(), 400);
+    })();
+  }
+</script>
+
+<script>
+  // Scroll animations. The `anim` class on <html> is set by an inline script in Base.astro
+  // only when motion is allowed; without it every element is simply visible.
+  const html = document.documentElement;
+  (window as any).__reveal = true;
+
+  // Header progress bar and the active nav link.
+  const bar = document.querySelector<HTMLElement>('[data-progress]');
+  const navLinks = [...document.querySelectorAll<HTMLAnchorElement>('[data-nav]')];
+  const onScroll = () => {
+    const max = html.scrollHeight - innerHeight;
+    if (bar) bar.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
+    // The contact footer is too short to reach the middle of the screen, so mark it at the bottom.
+    if (max > 0 && scrollY >= max - 4) for (const a of navLinks) a.classList.toggle('text-accent', a.hash === '#contact');
+  };
+  addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  const navObs = new IntersectionObserver(
+    (entries) => {
+      for (const e of entries) {
+        if (!e.isIntersecting) continue;
+        for (const a of navLinks) a.classList.toggle('text-accent', a.hash === `#${e.target.id}`);
+      }
+    },
+    { rootMargin: '-45% 0px -50% 0px' },
+  );
+  navLinks.forEach((a) => {
+    const el = document.querySelector(a.hash);
+    if (el) navObs.observe(el);
+  });
+
+  if (html.classList.contains('anim')) {
+    // Elements entering together appear one after another.
+    const revealObs = new IntersectionObserver(
+      (entries) => {
+        const entering = entries.filter((e) => e.isIntersecting).map((e) => e.target as HTMLElement);
+        entering.forEach((el, i) => {
+          const base = el.hasAttribute('data-hero') ? 350 : 0;
+          el.style.transitionDelay = `${base + Math.min(i, 8) * 90}ms`;
+          el.classList.add('in');
+          revealObs.unobserve(el);
+        });
+      },
+      { rootMargin: '0px 0px -8% 0px' },
+    );
+    document.querySelectorAll('[data-r]').forEach((el) => revealObs.observe(el));
+
+    // Section rules draw in when the bottom of the section comes into view.
+    const lineObs = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (!e.isIntersecting) continue;
+          (e.target.parentElement as HTMLElement).classList.add('in');
+          lineObs.unobserve(e.target);
+        }
+      },
+      { rootMargin: '0px 0px -4% 0px' },
+    );
+    document.querySelectorAll<HTMLElement>('[data-line]').forEach((sec) => {
+      const sentinel = document.createElement('span');
+      sentinel.className = 'line-sentinel';
+      sec.append(sentinel);
+      lineObs.observe(sentinel);
+    });
+  }
+</script>

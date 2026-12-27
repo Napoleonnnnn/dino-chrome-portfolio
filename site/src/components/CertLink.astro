@@ -1,0 +1,38 @@
+---
+/**
+ * A link that opens a certificate image. On wide screens a preview of the
+ * certificate floats above the link while it is hovered or focused.
+ */
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  img: ImageMetadata;
+  alt: string;
+  class?: string;
+  /** Which edge of the link the preview lines up with. */
+  align?: 'left' | 'right';
+}
+
+const { img, alt, class: cls = '', align = 'left' } = Astro.props;
+---
+
+<a
+  href={img.src}
+  target="_blank"
+  rel="noopener"
+  class:list={[
+    'group relative decoration-rule decoration-dotted underline-offset-4 hover:text-accent hover:decoration-accent',
+    cls,
+  ]}
+>
+  <slot />
+  <span
+    class:list={[
+      'pointer-events-none absolute bottom-full z-30 mb-3 hidden w-[340px] translate-y-1 border border-ink bg-white p-1.5 opacity-0 shadow-2xl transition duration-200 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100 md:block',
+      align === 'right' ? 'right-0' : 'left-0',
+    ]}
+  >
+    <Image src={img} alt={alt} widths={[400, 800]} sizes="340px" loading="lazy" class="block w-full" />
+  </span>
+</a>
