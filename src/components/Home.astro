@@ -62,7 +62,7 @@ const keyWords = t.hero.statement[1].split(' ').map((w) => ({ chars: [...w].map(
         <span class="relative block" aria-hidden="true"
           ><span class="invisible">Akbar</span><span class="absolute inset-0 whitespace-nowrap" data-type-line>Akbar</span></span
         >
-        <span class="relative block italic text-accent" aria-hidden="true"
+        <span class="relative block italic text-accent [font-kerning:none]" aria-hidden="true"
           ><span class="invisible">Permana</span><span class="absolute inset-0 whitespace-nowrap" data-type-line>Permana</span></span
         >
       </h1>
@@ -370,6 +370,16 @@ const keyWords = t.hero.statement[1].split(' ').map((w) => ({ chars: [...w].map(
       await sleep(220);
       await erase(1, 2);
       await type(1, 'rmana');
+      // Split "Permana" into letters so they can spin (see .name-char in global.css).
+      lines[1].textContent = '';
+      [...text[1]].forEach((c, i) => {
+        const span = document.createElement('span');
+        span.className = 'name-char';
+        span.style.setProperty('--i', String(i));
+        span.textContent = c;
+        lines[1].append(span);
+      });
+      lines[1].append(caret);
       (window as any).__nameTyped = true;
       document.dispatchEvent(new Event('name-typed'));
       await sleep(2200);

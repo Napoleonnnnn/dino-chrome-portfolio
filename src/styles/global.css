@@ -96,6 +96,16 @@
   100% { transform: rotateY(-360deg); }
 }
 
+/* "Permana" spins to the right on the same 6 s cycle, half a cycle after the key phrase,
+   so the two never turn at the same time. */
+.name-char { display: inline-block; animation: name-spin 6s linear calc(3.6s + var(--i) * 45ms) infinite both; }
+@keyframes name-spin {
+  0% { transform: rotateY(0deg); animation-timing-function: cubic-bezier(0.3, 0.7, 0.2, 1); }
+  12% { transform: rotateY(360deg); }
+  100% { transform: rotateY(360deg); }
+}
+@media (prefers-reduced-motion: reduce) { .name-char { animation: none; } }
+
 /* Caret for the typed name in the hero */
 .type-caret {
   /* Zero-height inline box so the caret never changes the line's height;
