@@ -72,8 +72,34 @@ const sectionHead = 'flex items-baseline gap-4 md:block';
         fetchpriority="high"
         data-r="img"
         data-hero
-        class="hidden h-full min-h-0 w-full object-cover object-[50%_30%] saturate-[.9] md:col-start-3 md:row-span-2 md:row-start-1 md:block"
+        class="hidden aspect-[4/5] w-full object-cover object-[50%_20%] saturate-[.9] md:col-start-3 md:row-span-2 md:row-start-1 md:block md:self-end"
       />
+      <nav aria-label="Sections" data-r data-hero class="hidden md:col-start-3 md:row-start-1 md:grid md:grid-cols-4 md:gap-3 md:self-start md:pt-4">
+          <a href="#research" class="group flex flex-col items-center gap-2 text-[11px] uppercase tracking-[0.1em] text-muted hover:text-accent">
+            <span class="grid h-14 w-14 place-items-center border border-ink text-ink transition-colors group-hover:border-accent group-hover:bg-accent group-hover:text-paper">
+              <svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 12h5M10 15h5M10 18h3"/></svg>
+            </span>
+            {t.nav.research}
+          </a>
+          <a href="#experience" class="group flex flex-col items-center gap-2 text-[11px] uppercase tracking-[0.1em] text-muted hover:text-accent">
+            <span class="grid h-14 w-14 place-items-center border border-ink text-ink transition-colors group-hover:border-accent group-hover:bg-accent group-hover:text-paper">
+              <svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 8l-4 4 4 4"/><path d="M15 8l4 4-4 4"/><path d="M13 6l-2 12"/></svg>
+            </span>
+            {t.nav.experience}
+          </a>
+          <a href="#impact" class="group flex flex-col items-center gap-2 text-[11px] uppercase tracking-[0.1em] text-muted hover:text-accent">
+            <span class="grid h-14 w-14 place-items-center border border-ink text-ink transition-colors group-hover:border-accent group-hover:bg-accent group-hover:text-paper">
+              <svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1"/><path d="M10 10h4v4h-4z"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/></svg>
+            </span>
+            {t.nav.impact}
+          </a>
+          <a href={LINKS.cv} download class="group flex flex-col items-center gap-2 text-[11px] uppercase tracking-[0.1em] text-muted hover:text-accent">
+            <span class="grid h-14 w-14 place-items-center border border-ink text-ink transition-colors group-hover:border-accent group-hover:bg-accent group-hover:text-paper">
+              <svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M5 19h14"/></svg>
+            </span>
+            {"CV"}
+          </a>
+      </nav>
       <div class="flex flex-col gap-8 md:col-span-2 md:row-start-2 md:gap-10">
         <p data-r data-hero class="m-0 font-serif text-[clamp(26px,3.2vw,36px)] leading-[1.2] tracking-[-0.01em]">
           {t.hero.statement[0]}<em class="text-accent">{t.hero.statement[1]}</em>{t.hero.statement[2]}
