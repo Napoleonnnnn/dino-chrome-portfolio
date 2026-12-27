@@ -123,26 +123,26 @@ export const CONTENT = {
     teaching: {
       label: 'Teaching',
       items: [
-        'Python Programming Teaching Assistant, 2025 – 2026',
-        'Digital Logic Laboratory Assistant, 2025',
-        'Calculus 1 Tutor, 2024',
-        'Mentor to 15 first-year students, UP3AI, 2024⁠–⁠2026',
+        { text: 'Python Programming Teaching Assistant', year: '2025–2026' },
+        { text: 'Digital Logic Laboratory Assistant', year: '2025' },
+        { text: 'Calculus 1 Tutor', year: '2024' },
+        { text: 'Mentor to 15 first-year students, UP3AI', year: '2024–2026' },
       ],
     },
     certs: {
       label: 'Certifications',
       items: [
-        { text: 'Junior Network Administrator, BNSP, 2025', cert: 'bnsp-jna' },
-        { text: 'English B2 (53/100), EF SET, 2026', cert: 'efset' },
+        { text: 'Junior Network Administrator, BNSP', year: '2025', cert: 'bnsp-jna' },
+        { text: 'English B2 (53/100), EF SET', year: '2026', cert: 'efset' },
       ],
     },
     awards: {
       label: 'Awards',
       items: [
-        { text: 'Finalist, Asia Agrokomplex Student Competition, 2026', cert: 'agrokomplex' },
-        { text: 'Passed internal selection, PKM Karsa Cipta, 2026', cert: 'pkm' },
-        { text: 'GEMASTIK 18 participant, 2025', cert: 'gemastik' },
-        { text: '1st place, High School Informatics Olympiad, 2023', cert: 'olympiad' },
+        { text: 'Finalist, Asia Agrokomplex Student Competition', year: '2026', cert: 'agrokomplex' },
+        { text: 'Passed internal selection, PKM Karsa Cipta', year: '2026', cert: 'pkm' },
+        { text: 'GEMASTIK 18 participant', year: '2025', cert: 'gemastik' },
+        { text: '1st place, High School Informatics Olympiad', year: '2023', cert: 'olympiad' },
       ],
     },
     footer: { line: ['Supervising, hiring,', 'or just ', 'curious?'], cv: 'CV' },

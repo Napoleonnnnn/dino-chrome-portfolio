@@ -257,19 +257,20 @@ const sectionHead = 'flex items-baseline gap-4 md:block';
       <div class="grid gap-8 text-[15px] sm:grid-cols-2 md:col-span-3 lg:grid-cols-3">
         <div data-r>
           <h3 class={`m-0 mb-2.5 font-normal ${label}`}>{t.teaching.label}</h3>
-          <ul class="m-0 flex list-none flex-col gap-1.5 p-0">
-            {t.teaching.items.map((it) => <li>{it}</li>)}
+          <ul class="m-0 flex list-none flex-col gap-3 p-0">
+            {t.teaching.items.map((it) => <li>{it.text}<span class="mt-0.5 block text-[12.5px] text-muted tabular-nums">{it.year}</span></li>)}
           </ul>
         </div>
         <div data-r>
           <h3 class={`m-0 mb-2.5 font-normal ${label}`}>{t.awards.label}</h3>
-          <ul class="m-0 flex list-none flex-col gap-1.5 p-0">
+          <ul class="m-0 flex list-none flex-col gap-3 p-0">
             {
               t.awards.items.map((it) => (
                 <li>
                   <CertLink img={CERTS[it.cert]} alt={it.text} class="underline">
                     {it.text}
                   </CertLink>
+                  <span class="mt-0.5 block text-[12.5px] text-muted tabular-nums">{it.year}</span>
                 </li>
               ))
             }
@@ -277,7 +278,7 @@ const sectionHead = 'flex items-baseline gap-4 md:block';
         </div>
         <div data-r>
           <h3 class={`m-0 mb-2.5 font-normal ${label}`}>{t.certs.label}</h3>
-          <ul class="m-0 flex list-none flex-col gap-1.5 p-0">
+          <ul class="m-0 flex list-none flex-col gap-3 p-0">
             {
               t.certs.items.map((it) =>
                 it.cert ? (
@@ -285,9 +286,10 @@ const sectionHead = 'flex items-baseline gap-4 md:block';
                     <CertLink img={CERTS[it.cert]} alt={it.text} class="underline" align="right">
                       {it.text}
                     </CertLink>
+                    <span class="mt-0.5 block text-[12.5px] text-muted tabular-nums">{it.year}</span>
                   </li>
                 ) : (
-                  <li>{it.text}</li>
+                  <li>{it.text}<span class="mt-0.5 block text-[12.5px] text-muted tabular-nums">{it.year}</span></li>
                 ),
               )
             }
