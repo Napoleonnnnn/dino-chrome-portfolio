@@ -87,15 +87,11 @@
   .anim img[data-r='img'] { clip-path: none; transform: none; transition: none; }
 }
 
-/* On wide screens the hero's key phrase flips over once, like a split-flap board,
-   after its paragraph has faded in (the reveal adds .in to the paragraph). */
-@media (min-width: 768px) {
-  .key-phrase { display: inline-block; }
-  .anim .in .key-phrase { animation: key-flip 0.9s cubic-bezier(0.3, 0.7, 0.2, 1) 0.7s both; }
-}
-@keyframes key-flip {
-  from { transform: perspective(600px) rotateX(0deg); }
-  to { transform: perspective(600px) rotateX(360deg); }
+/* Once the hero statement is in, each letter of its key phrase spins to the left, one after another. */
+.anim .in .key-char { animation: char-spin 0.7s cubic-bezier(0.3, 0.7, 0.2, 1) calc(0.6s + var(--i) * 35ms) both; }
+@keyframes char-spin {
+  from { transform: rotateY(0deg); }
+  to { transform: rotateY(-360deg); }
 }
 
 /* Caret for the typed name in the hero */

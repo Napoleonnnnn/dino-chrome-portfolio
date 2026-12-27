@@ -31,6 +31,10 @@ const sectionGrid = 'scroll-mt-20 grid gap-6 border-b border-ink py-10 md:grid-c
 const bigNum = 'font-serif text-[44px] leading-none text-accent md:text-[64px]';
 const sectionName = 'm-0 text-[13px] font-semibold uppercase tracking-[0.08em] md:mt-2';
 const sectionHead = 'flex items-baseline gap-4 md:block';
+
+// The hero's key phrase, split into letters so each one can spin in turn.
+let keyIndex = 0;
+const keyWords = t.hero.statement[1].split(' ').map((w) => ({ chars: [...w].map((c) => ({ c, i: keyIndex++ })) }));
 ---
 
 <header id="top" class="sticky top-0 z-40 border-b border-ink bg-paper/95 backdrop-blur-sm">
@@ -78,7 +82,19 @@ const sectionHead = 'flex items-baseline gap-4 md:block';
       </div>
       <div class="flex flex-col gap-8 md:contents">
         <p data-r data-hero data-after-name class="m-0 self-end font-serif md:col-span-2 md:row-start-2 text-[clamp(26px,3.2vw,36px)] leading-[1.2] tracking-[-0.01em]">
-          {t.hero.statement[0]}<em class="key-phrase text-accent">{t.hero.statement[1]}</em>{t.hero.statement[2]}
+          {t.hero.statement[0]}<em class="text-accent"
+            ><span class="sr-only">{t.hero.statement[1]}</span
+            ><span aria-hidden="true"
+              >{keyWords.map((w, wi) => (
+                <>
+                  {wi > 0 && ' '}
+                  <span class="inline-block whitespace-nowrap">
+                    {w.chars.map((c) => <span class="key-char inline-block" style={`--i:${c.i}`}>{c.c}</span>)}
+                  </span>
+                </>
+              ))}</span
+            ></em
+          >{t.hero.statement[2]}
         </p>
         <div class="grid grid-cols-[40%_minmax(0,1fr)] gap-4 md:col-span-3 md:row-start-3 md:mt-12 md:block">
         <Image
