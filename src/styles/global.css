@@ -87,6 +87,20 @@
   .anim img[data-r='img'] { clip-path: none; transform: none; transition: none; }
 }
 
+/* The hero's key phrase gets a thin red underline drawn left to right
+   once the statement has faded in (the reveal adds .in to its paragraph). */
+.key-underline {
+  background-image: linear-gradient(var(--color-accent), var(--color-accent));
+  background-repeat: no-repeat;
+  background-position: 0 92%;
+  background-size: 100% 1.5px;
+}
+.anim .key-underline {
+  background-size: 0% 1.5px;
+  transition: background-size 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) 0.5s;
+}
+.anim .in .key-underline { background-size: 100% 1.5px; }
+
 /* Caret for the typed name in the hero */
 .type-caret {
   /* Zero-height inline box so the caret never changes the line's height;
