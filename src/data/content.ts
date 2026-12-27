@@ -36,6 +36,12 @@ export const CONTENT = {
         { k: 'Focus', v: 'Computer vision · ML evaluation · MLOps' },
       ],
       photoAlt: 'Portrait of Akbar Permana',
+      select: {
+        me: { label: 'Akbar Permana', note: 'Computer engineer', href: '#contact' },
+        research: { label: 'Research', note: '2 IEEE conference papers', href: '#research' },
+        kecapi: { label: 'Smart Kecapi', note: 'Funded by Telkom', href: '#impact' },
+        elexea: { label: 'Elexea', note: 'Seawater battery', href: '#elexea' },
+      },
     },
     journals: 'Also in progress: 2 journal papers.',
     authorCert: 'Certificate of authorship',
