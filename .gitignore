@@ -10,6 +10,7 @@ lerna-debug.log*
 node_modules
 dist
 dist-ssr
+.astro
 *.local
 
 # Editor directories and files
@@ -26,7 +27,6 @@ dist-ssr
 # Environment variables
 .env
 
-/generated/prisma
 
 # Raw material for the portfolio (photos, PDFs, screenshots); Claude moves what is used into the site
 /bahan-portfolio/
