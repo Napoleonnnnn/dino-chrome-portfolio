@@ -138,8 +138,7 @@ export const CONTENT = {
       label: 'Awards',
       items: [
         { text: 'Finalist, Asia Agrokomplex Student Competition', year: '2026', cert: 'agrokomplex' },
-        { text: 'Passed internal selection, PKM Karsa Cipta', year: '2026', cert: 'pkm' },
-        { text: 'GEMASTIK 18 participant', year: '2025', cert: 'gemastik' },
+        { text: 'Top 180 nationwide, Telkom InnoVillage (funded)', year: '2025', cert: 'innovillage' },
         { text: '1st place, High School Informatics Olympiad', year: '2023', cert: 'olympiad' },
       ],
     },
