@@ -111,7 +111,7 @@ export const CONTENT = {
     elexea: {
       meta: 'Founder & CEO · Capstone project, team of 4 · Field-tested in Ulee Lheue · Dec 2026',
       title: 'Elexea: watching over a seawater battery that powers remote marine sensors',
-      body: 'Seawater cells are cheap and safe, but each one can collapse as its electrodes polarise. We built an 8-cell prototype around an ESP32-C3 that measures every cell, deep-sleeps between readings to save power, and sends the data to Firebase. We tested it on site at a floating fish-cage farm in Ulee Lheue, Banda Aceh. The web dashboard diagnoses each cell and recommends maintenance: in a live test on a 3.28 V pack it picked out the three weak cells. Automatic cell rotation is the next step.',
+      body: 'We built an 8-cell prototype around an ESP32-C3 that measures every cell, deep-sleeps between readings to save power, and sends the data to Firebase. We tested it on site at a floating fish-cage farm in Ulee Lheue, Banda Aceh. The web dashboard diagnoses each cell and recommends maintenance: in a live test on a 3.28 V pack it picked out the three weak cells. Automatic cell rotation is the next step.',
       photoAlt: 'The finished Elexea unit: a black enclosure with the elexea logo on top of a glass tank divided into seawater cells',
       insideAlt: 'Inside the Elexea enclosure: the ESP32-C3, sensor boards and wiring on perfboard',
       dashAlt: 'Elexea dashboard during a live test: 3.28 V pack, eight cells with three marked weak, water temperature 26.8 °C',
