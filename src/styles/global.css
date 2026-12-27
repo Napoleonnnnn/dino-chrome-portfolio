@@ -100,6 +100,16 @@
   transition: background-size 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) 0.5s;
 }
 .anim .in .key-underline { background-size: 100% 1.5px; }
+/* ...and on wide screens it flips over once, like a split-flap board, before the underline draws. */
+@media (min-width: 768px) {
+  .key-underline { display: inline-block; }
+  .anim .in .key-underline { animation: key-flip 0.9s cubic-bezier(0.3, 0.7, 0.2, 1) 0.35s both; }
+  .anim .key-underline { transition-delay: 1.1s; }
+}
+@keyframes key-flip {
+  from { transform: perspective(600px) rotateX(0deg); }
+  to { transform: perspective(600px) rotateX(360deg); }
+}
 
 /* Caret for the typed name in the hero */
 .type-caret {
