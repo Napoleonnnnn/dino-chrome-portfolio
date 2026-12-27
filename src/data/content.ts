@@ -143,7 +143,7 @@ export const CONTENT = {
         { text: '1st place, High School Informatics Olympiad', level: 'Regency', year: '2023', cert: 'olympiad' },
       ],
     },
-    footer: { line: ['Supervising, hiring,', 'or just ', 'curious?'], cv: 'CV' },
+    footer: { line: ['Open to research', 'and engineering ', 'roles.'], cv: 'CV' },
   },
 
 } as const;
