@@ -24,6 +24,13 @@ export const CONTENT = {
         'Computer engineering student at Universitas Syiah Kuala working on reliable computer vision: shortcut learning, data leakage and model deployment.',
     },
     nav: { research: 'Research', experience: 'Experience', impact: 'Projects', contact: 'Contact' },
+    bio: [
+      "I'm a computer engineer working where AI meets hardware. I build computer-vision systems, take them from experiment to production, and put them on devices that people actually use. The part I care about most is the unglamorous one: making sure a model works for the right reasons, and keeps working once it leaves the lab.",
+      "I've worked as an ML engineer intern, presented at IEEE conferences, led funded hardware projects, and taught programming at my university.",
+    ],
+    degree: 'B.Eng. Computer Engineering · GPA 3.83 / 4',
+    researchIntro:
+      'I am interested in how we evaluate vision models: whether the split is clean, and whether the model learned the task or the photo session. Both papers below were presented at IEEE ICoABCD 2026; two journal papers are in progress.',
     hero: {
       statement: [
         'I\'m a computer engineer who builds AI and hardware that ',
@@ -48,7 +55,7 @@ export const CONTENT = {
         status: 'Proceedings to appear',
         title:
           'A Comparative Study of Flat and Hierarchical Classification of Sheep Pregnancy Status and Stage under Class Imbalance and Session Shortcuts',
-        authors: ['A. Permana', 'A. Afnan', 'K. Muchtar', 'M. Ghufran'],
+        authors: ['Akbar Permana', 'Afnan', 'Kahlil Muchtar', 'M. Ghufran'],
         finding:
           'Showed that a baseline using only the capture date already reaches 70.1% accuracy, exposing shortcut learning in the data, and that under grouped cross-validation flat and hierarchical deep classifiers are statistically tied (78.2% vs 74.9%).',
         tags: ['Shortcut learning', 'Hierarchical classification', 'Grouped cross-validation', 'Class imbalance'],
@@ -62,7 +69,7 @@ export const CONTENT = {
         venue: VENUE,
         status: 'Proceedings to appear',
         title: 'Leakage-Aware Multi-Task Learning for Joint Fish Species and Freshness Classification from Eye Images',
-        authors: ['M. Ghufran', 'A. Afnan', 'K. Muchtar', 'A. Permana'],
+        authors: ['M. Ghufran', 'Afnan', 'Kahlil Muchtar', 'Akbar Permana'],
         finding:
           'Showed that a standard image-level split leaks near-duplicates into 31.4% of the test set and inflates macro F1 on the harder task by about five points, and that conditioning one task head on the other closes 77% of the gap to a flat joint classifier.',
         tags: ['Data leakage', 'Multi-task learning', 'Group-level splitting', 'EfficientNetV2'],

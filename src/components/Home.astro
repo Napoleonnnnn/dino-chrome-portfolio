@@ -3,14 +3,14 @@ import { Image } from 'astro:assets';
 import portrait from '../assets/portrait.jpg';
 import kecapiTeam from '../assets/kecapi-team.jpg';
 import elexeaProduct from '../assets/elexea-product.jpg';
-import elexeaInside from '../assets/elexea-inside.jpg';
-import elexeaDash from '../assets/elexea-dashboard.jpg';
 import figSheep from '../assets/fig-sheep-gradcam.png';
 import figFish from '../assets/fig-fish-heads.png';
-const FIGS = { sheep: figSheep, fish: figFish };
 import CertLink from './CertLink.astro';
+import Pixels from './Pixels.astro';
 import { CONTENT, LINKS, type Lang } from '../data/content';
 import type { ImageMetadata } from 'astro';
+
+const FIGS = { sheep: figSheep, fish: figFish };
 
 // Every certificate image in src/assets/certs, keyed by file name.
 const certFiles = import.meta.glob<{ default: ImageMetadata }>('../assets/certs/*.jpg', { eager: true });
@@ -26,186 +26,113 @@ const { lang } = Astro.props;
 const t = CONTENT[lang];
 const mail = `mailto:${LINKS.email}`;
 
-const label = 'text-[12px] uppercase tracking-[0.08em] text-muted';
-const sectionGrid = 'scroll-mt-20 grid gap-6 border-b border-ink py-10 md:grid-cols-4 md:gap-8 md:py-14';
-const bigNum = 'font-serif text-[44px] leading-none text-accent md:text-[64px]';
-const sectionName = 'm-0 text-[13px] font-semibold uppercase tracking-[0.08em] md:mt-2';
-const sectionHead = 'flex items-baseline gap-4 md:block';
+const h2 = 'm-0 mb-3 text-[20px] font-semibold';
+const rowCls = 'row flex flex-col gap-4 sm:flex-row sm:items-start sm:gap-6';
+const thumbCls = 'thumb block aspect-[10/7] w-full rounded object-cover sm:w-[200px] sm:shrink-0';
+const meta = 'text-[14px] text-muted';
+const venue = 'font-mono text-[13px]';
 
-// The hero's key phrase, split into letters so each one can spin in turn.
-let keyIndex = 0;
-const keyWords = t.hero.statement[1].split(' ').map((w) => ({ chars: [...w].map((c) => ({ c, i: keyIndex++ })) }));
+const projects = [
+  { ...t.elexea, img: elexeaProduct, alt: t.elexea.photoAlt },
+  { ...t.impact, img: kecapiTeam, alt: t.impact.photoAlt },
+];
+
+// Short labels for play mode.
+const LEVEL: Record<string, string> = { International: 'INTL', National: 'NATL', Regency: 'REG' };
+const BADGE: Record<string, string> = { International: 'bg-coin', National: 'bg-[#c9c9c9]', Regency: 'bg-[#b08a55]' };
 ---
 
-<header id="top" data-header class="sticky top-0 z-40 border-b border-ink bg-paper/95 backdrop-blur-sm transition-transform duration-300 ease-out">
-  <span data-progress class="pointer-events-none absolute bottom-[-1px] left-0 h-[2px] w-full origin-left scale-x-0 bg-accent" aria-hidden="true"></span>
-  <nav
-    class="flex items-center justify-between gap-3 px-5 py-4 sm:py-5 text-[13px] uppercase tracking-[0.06em] sm:px-10"
-    aria-label="Main"
-  >
-    <a href="#top" class="group flex items-center gap-3 font-semibold hover:text-accent">
-      <svg viewBox="0 0 16 16" shape-rendering="crispEdges" class="h-[18px] w-[18px] text-accent" aria-hidden="true"><g fill="currentColor"><rect x="12" y="1" width="1.02" height="1.02"/><rect x="13" y="1" width="1.02" height="1.02"/><rect x="14" y="1" width="1.02" height="1.02"/><rect x="11" y="2" width="1.02" height="1.02"/><rect x="12" y="2" width="1.02" height="1.02"/><rect x="14" y="2" width="1.02" height="1.02"/><rect x="15" y="2" width="1.02" height="1.02"/><rect x="11" y="3" width="1.02" height="1.02"/><rect x="12" y="3" width="1.02" height="1.02"/><rect x="13" y="3" width="1.02" height="1.02"/><rect x="14" y="3" width="1.02" height="1.02"/><rect x="15" y="3" width="1.02" height="1.02"/><rect x="11" y="4" width="1.02" height="1.02"/><rect x="12" y="4" width="1.02" height="1.02"/><rect x="10" y="5" width="1.02" height="1.02"/><rect x="11" y="5" width="1.02" height="1.02"/><rect x="9" y="6" width="1.02" height="1.02"/><rect x="10" y="6" width="1.02" height="1.02"/><rect x="4" y="7" width="1.02" height="1.02"/><rect x="5" y="7" width="1.02" height="1.02"/><rect x="6" y="7" width="1.02" height="1.02"/><rect x="7" y="7" width="1.02" height="1.02"/><rect x="8" y="7" width="1.02" height="1.02"/><rect x="9" y="7" width="1.02" height="1.02"/><rect x="2" y="8" width="1.02" height="1.02"/><rect x="3" y="8" width="1.02" height="1.02"/><rect x="4" y="8" width="1.02" height="1.02"/><rect x="5" y="8" width="1.02" height="1.02"/><rect x="6" y="8" width="1.02" height="1.02"/><rect x="7" y="8" width="1.02" height="1.02"/><rect x="8" y="8" width="1.02" height="1.02"/><rect x="9" y="8" width="1.02" height="1.02"/><rect x="10" y="8" width="1.02" height="1.02"/><rect x="1" y="9" width="1.02" height="1.02"/><rect x="2" y="9" width="1.02" height="1.02"/><rect x="3" y="9" width="1.02" height="1.02"/><rect x="4" y="9" width="1.02" height="1.02"/><rect x="5" y="9" width="1.02" height="1.02"/><rect x="6" y="9" width="1.02" height="1.02"/><rect x="7" y="9" width="1.02" height="1.02"/><rect x="8" y="9" width="1.02" height="1.02"/><rect x="9" y="9" width="1.02" height="1.02"/><rect x="10" y="9" width="1.02" height="1.02"/><rect x="11" y="9" width="1.02" height="1.02"/><rect x="0" y="10" width="1.02" height="1.02"/><rect x="1" y="10" width="1.02" height="1.02"/><rect x="4" y="10" width="1.02" height="1.02"/><rect x="5" y="10" width="1.02" height="1.02"/><rect x="6" y="10" width="1.02" height="1.02"/><rect x="7" y="10" width="1.02" height="1.02"/><rect x="8" y="10" width="1.02" height="1.02"/><rect x="9" y="10" width="1.02" height="1.02"/><rect x="10" y="10" width="1.02" height="1.02"/><rect x="11" y="10" width="1.02" height="1.02"/><rect x="12" y="10" width="1.02" height="1.02"/><rect x="0" y="11" width="1.02" height="1.02"/><rect x="4" y="11" width="1.02" height="1.02"/><rect x="5" y="11" width="1.02" height="1.02"/><rect x="6" y="11" width="1.02" height="1.02"/><rect x="7" y="11" width="1.02" height="1.02"/><rect x="8" y="11" width="1.02" height="1.02"/><rect x="9" y="11" width="1.02" height="1.02"/><rect x="10" y="11" width="1.02" height="1.02"/><rect x="11" y="11" width="1.02" height="1.02"/><rect x="12" y="11" width="1.02" height="1.02"/><rect x="4" y="12" width="1.02" height="1.02"/><rect x="5" y="12" width="1.02" height="1.02"/><rect x="8" y="12" width="1.02" height="1.02"/><rect x="9" y="12" width="1.02" height="1.02"/><rect x="11" y="12" width="1.02" height="1.02"/><rect x="12" y="12" width="1.02" height="1.02"/><rect x="4" y="13" width="1.02" height="1.02"/><rect x="5" y="13" width="1.02" height="1.02"/><rect x="8" y="13" width="1.02" height="1.02"/><rect x="9" y="13" width="1.02" height="1.02"/><rect x="11" y="13" width="1.02" height="1.02"/><rect x="12" y="13" width="1.02" height="1.02"/><rect x="4" y="14" width="1.02" height="1.02"/><rect x="5" y="14" width="1.02" height="1.02"/><rect x="8" y="14" width="1.02" height="1.02"/><rect x="9" y="14" width="1.02" height="1.02"/><rect x="11" y="14" width="1.02" height="1.02"/><rect x="12" y="14" width="1.02" height="1.02"/></g></svg>
-      Akbar Permana
-    </a>
-    <div class="flex items-center gap-x-6">
-      <a data-nav class="hidden transition-colors hover:text-accent md:inline" href="#research">{t.nav.research}</a>
-      <a data-nav class="hidden transition-colors hover:text-accent md:inline" href="#experience">{t.nav.experience}</a>
-      <a data-nav class="hidden transition-colors hover:text-accent md:inline" href="#impact">{t.nav.impact}</a>
-      <a data-nav class="transition-colors hover:text-accent" href="#contact">{t.nav.contact}</a>
-      <a class="font-semibold text-accent hover:text-ink" href={LINKS.cv} download>CV <span aria-hidden="true">↓</span></a>
-    </div>
-  </nav>
-</header>
-
-<div class="mx-auto max-w-[1120px] px-5 sm:px-8">
-  <main>
-    <section class="border-b border-ink pt-10 pb-12 sm:pt-12 md:grid md:min-h-[calc(100svh-var(--header-h,61px))] md:grid-cols-3 md:content-center md:gap-x-10 md:pb-12">
-      <div class="pb-8 sm:pb-10 md:col-span-2 md:row-start-1">
-  <h1 class="m-0 font-serif text-[clamp(72px,21vw,148px)] leading-[0.92] font-normal tracking-[-0.03em]" aria-label="Akbar Permana">
-        <span class="relative block" aria-hidden="true"
-          ><span class="invisible">Akbar</span><span class="absolute inset-0 whitespace-nowrap" data-type-line>Akbar</span></span
-        >
-        <span class="relative block italic text-accent [font-kerning:none]" aria-hidden="true"
-          ><span class="invisible">Permana</span><span class="absolute inset-0 whitespace-nowrap" data-type-line>Permana</span></span
-        >
-      </h1>
-      </div>
-      <div class="hidden md:col-start-3 md:row-span-2 md:row-start-1 md:block">
-        <Image
-          src={portrait}
-          alt={t.hero.photoAlt}
-          widths={[400, 700, 1000]}
-          sizes="(min-width: 768px) 340px, 100vw"
-          loading="eager"
-          fetchpriority="high"
-          data-r="img"
-          data-hero
-          class="block aspect-[4/5] w-full object-cover object-[50%_20%] saturate-[.9]"
-        />
-      </div>
-      <div class="flex flex-col gap-8 md:contents">
-        <p data-r data-hero data-after-name class="m-0 self-end font-serif md:col-span-2 md:row-start-2 text-[clamp(26px,3.2vw,36px)] leading-[1.2] tracking-[-0.01em]">
-          {t.hero.statement[0]}<em class="text-accent"
-            ><span class="sr-only">{t.hero.statement[1]}</span
-            ><span aria-hidden="true"
-              >{keyWords.map((w, wi) => (
-                <>
-                  {wi > 0 && ' '}
-                  <span class="inline-block whitespace-nowrap">
-                    {w.chars.map((c) => <span class="key-char inline-block" style={`--i:${c.i}`}>{c.c}</span>)}
-                  </span>
-                </>
-              ))}</span
-            ></em
-          >{t.hero.statement[2]}
-        </p>
-        <div class="grid grid-cols-[40%_minmax(0,1fr)] gap-4 md:col-span-3 md:row-start-3 md:mt-12 md:block">
-        <Image
-          src={portrait}
-          alt=""
-          widths={[300, 500]}
-          sizes="40vw"
-          loading="eager"
-          data-r
-          data-hero
-          class="row-span-2 block h-full min-h-0 w-full object-cover object-[50%_20%] saturate-[.9] md:hidden"
-        />
-        <dl class="contents text-[14px] md:m-0 md:grid md:grid-cols-4 md:gap-5">
-          {
-            t.hero.facts.map((f, i) => (
-              <div data-r data-hero class="border-t border-ink pt-2.5">
-                <dt class="mb-1 text-[11px] uppercase tracking-[0.08em] text-muted">{f.k}</dt>
-                <dd class="m-0">{f.v}</dd>
-                {'note' in f && <dd class="m-0 mt-1 text-[12px] text-muted">{f.note}</dd>}
-              </div>
-            ))
-          }
-        </dl>
+<!-- ───────────────────────── PRO MODE ───────────────────────── -->
+<div id="pro">
+  <main class="mx-auto max-w-[860px] px-6 pt-12 pb-16 sm:pt-16">
+    <section class="flex flex-col-reverse gap-8 sm:flex-row sm:items-center sm:gap-10">
+      <div class="flex flex-1 flex-col gap-4">
+        <div>
+          <h1 class="m-0 text-[34px] leading-tight font-semibold tracking-[-0.01em] sm:text-[38px]">Akbar Permana</h1>
+          <p class="m-0 mt-1 text-[14px] text-muted">{t.degree}</p>
         </div>
+        {t.bio.map((para) => <p class="m-0">{para}</p>)}
+        <p class="m-0 flex flex-wrap gap-x-5 gap-y-1">
+          <a class="lnk" href={mail}>Email</a>
+          <a class="lnk" href={LINKS.cv}>CV</a>
+          <a class="lnk" href={LINKS.github} rel="me">GitHub</a>
+          <a class="lnk" href={LINKS.linkedin} rel="me">LinkedIn</a>
+        </p>
       </div>
+      <Image
+        src={portrait}
+        alt={t.hero.photoAlt}
+        widths={[240, 480]}
+        sizes="240px"
+        loading="eager"
+        class="block h-[260px] w-[210px] rounded-md object-cover object-[50%_20%] sm:h-[290px] sm:w-[240px]"
+      />
     </section>
 
-    <section id="research" data-line class={sectionGrid} aria-labelledby="h-research">
-      <div data-r class={sectionHead}>
-        <p class={bigNum} aria-hidden="true">01</p>
-        <h2 id="h-research" class={sectionName}>{t.sections.research}</h2>
-      </div>
-      <div class="flex flex-col gap-10 md:col-span-3">
+    <!-- The walking dino is also the hidden door to play mode. -->
+    <button
+      type="button"
+      data-play-open
+      aria-label="Play the dino game"
+      title="psst"
+      class="dino-door relative mt-10 block h-11 w-full cursor-pointer overflow-hidden border-0 border-b border-[#c9c9c9] bg-transparent p-0 text-dino"
+    >
+      <span class="walk absolute bottom-0 left-0 block" data-walk>
+        <span class="hop block"><Pixels sprite="dino" class="h-7 w-7" /></span>
+      </span>
+      <Pixels sprite="cactus" class="absolute bottom-0 left-[62%] h-[30px] w-[16px] text-[#b5b5b5]" />
+      <Pixels sprite="cactus" class="absolute bottom-0 left-[84%] h-[22px] w-[12px] text-[#b5b5b5]" />
+    </button>
+
+    <!-- Research -->
+    <section id="research" class="pt-16">
+      <h2 class={h2}>{t.sections.research}</h2>
+      <p class="m-0 mb-8">{t.researchIntro}</p>
+      <div class="flex flex-col gap-10">
         {
           t.papers.map((p) => (
-            <article data-r class="grid gap-6 lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-10">
-              <div>
-              <p class={`mb-2 ${label}`}>
-                {p.role} · <span class="hidden sm:inline">{p.venue.split(', ')[0]}, </span>{p.venue.split(', ')[1]}<span class="hidden sm:inline">, {p.venue.split(', ')[2]}</span> · {p.status}
-              </p>
-              <h3 class="m-0 mb-2 font-serif text-[clamp(22px,2.4vw,28px)] leading-[1.25] font-normal">
-                <CertLink img={CERTS[p.cert]} alt={`${t.authorCert}: ${p.title}`} class="underline decoration-1 underline-offset-[6px]">{p.title}<span aria-hidden="true" class="ml-1 align-[0.15em] text-[0.55em] text-muted">↗</span></CertLink>
-              </h3>
-              <p class="mb-3 text-[14px] text-muted">
-                {p.authors.map((a, i) => (
-                  <>
-                    {a === 'A. Permana' ? <strong class="font-semibold text-ink">{a}</strong> : a}
-                    {i < p.authors.length - 1 ? ', ' : ''}
-                  </>
-                ))}
-              </p>
-              <p class="mb-3 max-w-[720px] text-ink-2">{p.finding}</p>
-              <ul class="hidden flex-wrap gap-2 text-[12.5px] sm:flex">
-                {p.tags.map((tag) => (
-                  <li class="border border-rule px-2.5 py-0.5 text-ink-2">{tag}</li>
-                ))}
-              </ul>
+            <article class={rowCls}>
+              <Image src={FIGS[p.figure]} alt={p.figAlt} widths={[200, 400]} sizes="(min-width: 640px) 200px, 100vw" class={`${thumbCls} border border-rule bg-white`} />
+              <div class="min-w-0 flex-1">
+                <h3 class="m-0 text-[16px] leading-snug font-semibold">
+                  <CertLink img={CERTS[p.cert]} alt={t.authorCert} class="text-ink">{p.title}</CertLink>
+                </h3>
+                <p class="m-0 mt-1 text-[14px]">
+                  {p.authors.map((a, i) => (
+                    <>
+                      {a === 'Akbar Permana' ? <strong>{a}</strong> : a}
+                      {i < p.authors.length - 1 ? ', ' : ''}
+                    </>
+                  ))}
+                </p>
+                <p class={`m-0 ${meta}`}>
+                  <span class={venue}>IEEE ICoABCD 2026</span> · {p.role} · {p.status.toLowerCase()}
+                </p>
+                <p class="m-0 mt-2">{p.finding}</p>
               </div>
-              <figure data-r class="m-0 self-start">
-                <div class="border border-rule bg-white p-2">
-                  <Image src={FIGS[p.figure]} alt={p.figAlt} widths={[400, 700]} sizes="(min-width: 1024px) 300px, 90vw" class="block w-full" />
-                </div>
-                <figcaption class="mt-2 text-[12.5px] leading-snug text-muted">{p.figCaption}</figcaption>
-              </figure>
             </article>
           ))
         }
-        <p data-r class="m-0 border-t border-rule pt-5 font-serif text-[20px] italic text-ink-2">{t.journals}</p>
       </div>
     </section>
 
-    <section id="experience" data-line class={sectionGrid} aria-labelledby="h-experience">
-      <div data-r class={sectionHead}>
-        <p class={bigNum} aria-hidden="true">02</p>
-        <h2 id="h-experience" class={sectionName}>{t.sections.experience}</h2>
-      </div>
-      <div class="flex flex-col gap-11 md:col-span-3">
+    <!-- Experience -->
+    <section id="experience" class="pt-16">
+      <h2 class={h2}>{t.sections.experience}</h2>
+      <div class="flex flex-col gap-8">
         {
           t.jobs.map((j) => (
-            <article data-r>
-              <div class="mb-3.5 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-                <h3 class="m-0 font-serif text-[clamp(23px,2.4vw,28px)] leading-[1.2] font-normal">
-                  {j.href ? (
-                    <a href={j.href} target="_blank" rel="noopener" class="hover:text-accent">
-                      {j.org} <span aria-hidden="true">↗</span>
-                    </a>
-                  ) : (
-                    j.org
-                  )}{' '}
-                  <span class="mt-1 block font-sans text-[15px] text-muted sm:mt-0 sm:inline sm:text-[16px]"><span class="hidden sm:inline">· </span>{j.role}</span>
+            <article>
+              <div class="flex flex-wrap items-baseline justify-between gap-x-4">
+                <h3 class="m-0 text-[16px] font-semibold">
+                  {j.href ? <a class="lnk text-ink" href={j.href}>{j.org}</a> : j.org}
+                  <span class="font-normal text-muted"> · {j.role}</span>
                 </h3>
-                <span class="w-full text-[14px] text-muted sm:w-auto">{j.when}</span>
+                <span class={venue + ' text-muted'}>{j.when}</span>
               </div>
-              {j.about && <p class="-mt-1.5 mb-4 text-[15px] text-muted">{j.about}</p>}
-              {j.stats.length > 0 && (
-                <ul class="mb-5 grid list-none grid-cols-3 gap-3 p-0 sm:gap-4">
-                  {j.stats.map((s) => (
-                    <li class="border-t-2 border-accent pt-2">
-                      <span class="block font-serif text-[clamp(30px,4vw,40px)] leading-none">{s.n}</span>
-                      <span class="mt-1 block text-[12px] leading-snug text-muted sm:text-[13px]">{s.l}</span>
-                    </li>
-                  ))}
-                </ul>
-              )}
-              <ul class="m-0 flex max-w-[760px] list-disc flex-col gap-1.5 pl-5 text-ink-2 marker:text-accent">
-                {j.points.map((pt, i) => (
-                  <li data-r class={i > 1 ? 'hidden sm:list-item' : ''}>{pt}</li>
-                ))}
+              {j.about && <p class={`m-0 ${meta}`}>{j.about}</p>}
+              <ul class="m-0 mt-2 flex list-disc flex-col gap-1 pl-5">
+                {j.points.map((pt) => <li>{pt}</li>)}
               </ul>
             </article>
           ))
@@ -213,270 +140,319 @@ const keyWords = t.hero.statement[1].split(' ').map((w) => ({ chars: [...w].map(
       </div>
     </section>
 
-    <section id="impact" data-line class={sectionGrid} aria-labelledby="h-impact">
-      <div data-r class={sectionHead}>
-        <p class={bigNum} aria-hidden="true">03</p>
-        <h2 id="h-impact" class={sectionName}>{t.sections.impact}</h2>
-      </div>
-      <div class="flex flex-col gap-12 md:col-span-3">
-      <div class="grid items-start gap-8 lg:grid-cols-2">
-        <figure data-r="img" class="m-0">
-          <Image
-            src={kecapiTeam}
-            alt={t.impact.photoAlt}
-            widths={[500, 900, 1400]}
-            sizes="(min-width: 1024px) 400px, 100vw"
-            class="block aspect-[4/3] w-full object-cover"
-          />
-          <figcaption class="mt-2 hidden text-[13px] text-muted sm:block">{t.impact.caption}</figcaption>
-        </figure>
-        <div data-r>
-          <p class={`mb-2 ${label}`}>{t.impact.meta}</p>
-          <h3 class="m-0 mb-3 font-serif text-[clamp(23px,2.4vw,28px)] leading-[1.25] font-normal">
-            <a href={t.impact.href} target="_blank" rel="noopener" class="underline decoration-rule decoration-dotted decoration-1 underline-offset-[6px] hover:text-accent hover:decoration-accent">{t.impact.title}<span aria-hidden="true" class="ml-1 align-[0.15em] text-[0.55em] text-muted">↗</span></a>
-          </h3>
-          <p class="m-0 text-ink-2">{t.impact.body}</p>
-        </div>
-      </div>
-      <div class="grid items-start gap-8 border-t border-rule pt-12 lg:grid-cols-2">
-        <figure data-r="img" class="m-0">
-          <Image
-            src={elexeaProduct}
-            alt={t.elexea.photoAlt}
-            widths={[500, 900, 1400]}
-            sizes="(min-width: 1024px) 400px, 100vw"
-            class="block aspect-[4/3] w-full object-cover"
-          />
-          <div class="mt-2 grid grid-cols-2 gap-2">
-            <Image src={elexeaInside} alt={t.elexea.insideAlt} widths={[400, 800]} sizes="(min-width: 1024px) 200px, 50vw" class="block aspect-[4/3] w-full object-cover" />
-            <a href={t.elexea.href} target="_blank" rel="noopener" class="block border border-rule">
-              <Image src={elexeaDash} alt={t.elexea.dashAlt} widths={[400, 800]} sizes="(min-width: 1024px) 200px, 50vw" class="block aspect-[4/3] w-full object-cover object-left-top" />
-            </a>
-          </div>
-          <figcaption class="mt-2 hidden text-[13px] text-muted sm:block">{t.elexea.caption}</figcaption>
-        </figure>
-        <div data-r>
-          <p class={`mb-2 ${label}`}>{t.elexea.meta}</p>
-          <h3 class="m-0 mb-3 font-serif text-[clamp(23px,2.4vw,28px)] leading-[1.25] font-normal">
-            <a href={t.elexea.href} target="_blank" rel="noopener" class="underline decoration-1 underline-offset-[6px] decoration-rule decoration-dotted hover:text-accent hover:decoration-accent">{t.elexea.title}<span aria-hidden="true" class="ml-1 align-[0.15em] text-[0.55em] text-muted">↗</span></a>
-          </h3>
-          <p class="m-0 text-ink-2">{t.elexea.body}</p>
-        </div>
-      </div>
+    <!-- Projects -->
+    <section id="projects" class="pt-16">
+      <h2 class={h2}>{t.sections.impact}</h2>
+      <div class="flex flex-col gap-10">
+        {
+          projects.map((p) => (
+            <article class={rowCls}>
+              <Image src={p.img} alt={p.alt} widths={[200, 400]} sizes="(min-width: 640px) 200px, 100vw" class={thumbCls} />
+              <div class="min-w-0 flex-1">
+                <h3 class="m-0 text-[16px] leading-snug font-semibold">
+                  <a class="lnk text-ink" href={p.href} target="_blank" rel="noopener">{p.title}</a>
+                </h3>
+                <p class={`m-0 ${meta}`}>{p.meta}</p>
+                <p class="m-0 mt-2">{p.body}</p>
+              </div>
+            </article>
+          ))
+        }
       </div>
     </section>
 
-    <section data-line class={sectionGrid} aria-labelledby="h-more">
-      <div data-r class={sectionHead}>
-        <p class={bigNum} aria-hidden="true">04</p>
-        <h2 id="h-more" class={sectionName}>{t.sections.more}</h2>
-      </div>
-      <div class="grid gap-8 text-[15px] sm:grid-cols-2 md:col-span-3 lg:grid-cols-3">
-        <div data-r>
-          <h3 class={`m-0 mb-2.5 font-normal ${label}`}>{t.teaching.label}</h3>
+    <!-- Teaching & credentials -->
+    <section id="more" class="pt-16">
+      <h2 class={h2}>{t.sections.more}</h2>
+      <div class="grid gap-8 sm:grid-cols-3">
+        <div>
+          <h3 class="m-0 mb-2 text-[14px] font-semibold">{t.teaching.label}</h3>
           <ul class="m-0 flex list-none flex-col gap-3 p-0">
-            {t.teaching.items.map((it) => <li>{it.text}<span class="mt-0.5 block text-[12.5px] text-muted tabular-nums">{it.year}</span></li>)}
+            {t.teaching.items.map((it) => <li class="leading-snug">{it.text}<br /><span class={meta}>{it.year}</span></li>)}
           </ul>
         </div>
-        <div data-r>
-          <h3 class={`m-0 mb-2.5 font-normal ${label}`}>{t.awards.label}</h3>
+        <div>
+          <h3 class="m-0 mb-2 text-[14px] font-semibold">{t.awards.label}</h3>
           <ul class="m-0 flex list-none flex-col gap-3 p-0">
             {
               t.awards.items.map((it) => (
-                <li>
-                  <CertLink img={CERTS[it.cert]} alt={it.text} class="underline">
-                    {it.text}
-                  </CertLink>
-                  <span class="mt-0.5 block text-[12.5px] text-muted tabular-nums"><span class="font-semibold uppercase tracking-[0.06em] text-accent">{it.level}</span> · {it.year}</span>
+                <li class="leading-snug">
+                  <CertLink img={CERTS[it.cert]} alt={it.text}>{it.text}</CertLink>
+                  <br />
+                  <span class={meta}>{it.level} · {it.year}</span>
                 </li>
               ))
             }
           </ul>
         </div>
-        <div data-r>
-          <h3 class={`m-0 mb-2.5 font-normal ${label}`}>{t.certs.label}</h3>
+        <div>
+          <h3 class="m-0 mb-2 text-[14px] font-semibold">{t.certs.label}</h3>
           <ul class="m-0 flex list-none flex-col gap-3 p-0">
             {
-              t.certs.items.map((it) =>
-                it.cert ? (
-                  <li>
-                    <CertLink img={CERTS[it.cert]} alt={it.text} class="underline" align="right">
-                      {it.text}
-                    </CertLink>
-                    <span class="mt-0.5 block text-[12.5px] text-muted tabular-nums">{it.year}</span>
-                  </li>
-                ) : (
-                  <li>{it.text}<span class="mt-0.5 block text-[12.5px] text-muted tabular-nums">{it.year}</span></li>
-                ),
-              )
+              t.certs.items.map((it) => (
+                <li class="leading-snug">
+                  <CertLink img={CERTS[it.cert]} alt={it.text} align="right">{it.text}</CertLink>
+                  <br />
+                  <span class={meta}>{it.year}</span>
+                </li>
+              ))
             }
           </ul>
         </div>
       </div>
     </section>
+
+    <footer id="contact" class="mt-20 flex flex-wrap items-baseline justify-between gap-4 border-t border-rule pt-6 text-[14px]">
+      <p class="m-0">{t.footer.line.map((w) => w.trim()).join(' ')}</p>
+      <p class="m-0 flex flex-wrap gap-x-5">
+        <a class="lnk" href={mail}>Email</a>
+        <a class="lnk" href={LINKS.cv}>CV</a>
+        <a class="lnk" href={LINKS.github} rel="me">GitHub</a>
+        <a class="lnk" href={LINKS.linkedin} rel="me">LinkedIn</a>
+      </p>
+    </footer>
+    <p class="m-0 mt-6 text-[13px] text-muted">© 2026</p>
   </main>
+</div>
 
-  <footer id="contact" class="scroll-mt-20 flex flex-wrap items-end justify-between gap-6 pt-12 pb-10 md:pt-16 md:pb-12">
-    <p data-r class="m-0 font-serif text-[clamp(36px,5vw,48px)] leading-[1.05] tracking-[-0.02em]">
-      {t.footer.line[0]}<br />{t.footer.line[1]}<em class="text-accent">{t.footer.line[2]}</em>
-    </p>
-    <div class="flex flex-wrap gap-5 text-[14px] font-medium uppercase tracking-[0.06em]">
-      <a data-r class="inline-block hover:text-accent" href={mail}>Email <span aria-hidden="true">↗</span></a>
-      <a data-r class="inline-block hover:text-accent" href={LINKS.linkedin} target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
-      <a data-r class="inline-block hover:text-accent" href={LINKS.github} target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
-      <a data-r class="inline-block hover:text-accent" href={LINKS.cv} download>{t.footer.cv} <span aria-hidden="true">↓</span></a>
+<!-- ───────────────────────── PLAY MODE ───────────────────────── -->
+<div id="play" hidden class="min-h-svh bg-night font-mono text-[15px] text-[#e6e6e6]">
+  <div class="mx-auto max-w-[1000px] px-6 pt-6 pb-24">
+    <div class="flex flex-wrap items-center justify-between gap-3 font-pixel text-[10px] text-night-muted sm:text-[11px]">
+      <button type="button" data-play-close class="cursor-pointer border-0 bg-transparent py-3 pr-3 font-pixel text-[10px] text-night-muted hover:text-white sm:text-[11px]">&lt; BACK</button>
+      <span>P1 AKBAR</span>
+      <span>HI 00383 &nbsp;<span class="text-[#e6e6e6]" data-score>00000</span></span>
     </div>
-  </footer>
-</div>
 
-<div class="border-t border-ink px-5 py-5 text-[12px] uppercase tracking-[0.06em] sm:px-10">
-  <p class="m-0">© 2026</p>
-</div>
+    <h1 class="m-0 mt-12 font-pixel text-[28px] leading-[1.4] font-normal text-white sm:text-[40px]">AKBAR<br />PERMANA</h1>
+    <p class="m-0 mt-5 max-w-[600px]">{t.bio[0]}</p>
 
-<script>
-  // Types the name once on load, with one typo that gets corrected.
-  // The full name is already in the HTML, so without JS (or with reduced motion) nothing changes.
-  const lines = [...document.querySelectorAll<HTMLElement>('[data-type-line]')];
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (lines.length === 2 && !reduce) {
-    const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
-    const caret = document.createElement('span');
-    caret.className = 'type-caret';
-    const text = ['', ''];
-    const render = (line: number) => {
-      lines[line].textContent = text[line];
-      lines[line].append(caret);
-    };
-    const type = async (line: number, chars: string) => {
-      for (const c of chars) {
-        text[line] += c;
-        render(line);
-        await sleep(45 + Math.random() * 35);
-      }
-    };
-    const erase = async (line: number, n: number) => {
-      for (let k = 0; k < n; k++) {
-        text[line] = text[line].slice(0, -1);
-        render(line);
-        await sleep(25);
-      }
-    };
-    (async () => {
-      lines.forEach((l) => (l.textContent = ''));
-      await sleep(125);
-      await type(0, 'Akn');
-      await sleep(180);
-      await erase(0, 1);
-      await type(0, 'bar');
-      await sleep(150);
-      await type(1, 'Pemr');
-      await sleep(220);
-      await erase(1, 2);
-      await type(1, 'rmana');
-      // Split "Permana" into letters so they can spin (see .name-char in global.css).
-      lines[1].textContent = '';
-      [...text[1]].forEach((c, i) => {
-        const span = document.createElement('span');
-        span.className = 'name-char';
-        span.style.setProperty('--i', String(i));
-        span.textContent = c;
-        lines[1].append(span);
-      });
-      lines[1].append(caret);
-      (window as any).__nameTyped = true;
-      document.dispatchEvent(new Event('name-typed'));
-      await sleep(2200);
-      caret.classList.add('type-caret-done');
-      setTimeout(() => caret.remove(), 400);
-    })();
-  }
-</script>
+    <button
+      type="button"
+      data-jump
+      aria-label="Dino game. Click, tap, or press Space to jump over the cacti."
+      class="mt-10 block w-full cursor-pointer border-2 border-night-line bg-night p-0"
+    >
+      <canvas data-game width="940" height="220" class="block h-auto w-full"></canvas>
+    </button>
+    <p class="m-0 mt-2 text-[12px] text-night-muted">space / tap to jump · esc to go back <span class="blink">_</span></p>
 
-<script>
-  // Scroll animations. The `anim` class on <html> is set by an inline script in Base.astro
-  // only when motion is allowed; without it every element is simply visible.
-  const html = document.documentElement;
-  (window as any).__reveal = true;
-
-  // Header progress bar and the active nav link.
-  const bar = document.querySelector<HTMLElement>('[data-progress]');
-  const navLinks = [...document.querySelectorAll<HTMLAnchorElement>('[data-nav]')];
-  // The header slides away while scrolling down and comes back on any scroll up.
-  const header = document.querySelector<HTMLElement>('[data-header]');
-  let lastY = scrollY;
-  const onScroll = () => {
-    const y = scrollY;
-    if (header && Math.abs(y - lastY) > 4) {
-      header.style.transform = y > lastY && y > 120 ? 'translateY(-100%)' : '';
-      lastY = y;
-    }
-    const max = html.scrollHeight - innerHeight;
-    if (bar) bar.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
-    // The contact footer is too short to reach the middle of the screen, so mark it at the bottom.
-    if (max > 0 && scrollY >= max - 4) for (const a of navLinks) a.classList.toggle('text-accent', a.hash === '#contact');
-  };
-  addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
-
-  const navObs = new IntersectionObserver(
-    (entries) => {
-      for (const e of entries) {
-        if (!e.isIntersecting) continue;
-        for (const a of navLinks) a.classList.toggle('text-accent', a.hash === `#${e.target.id}`);
-      }
-    },
-    { rootMargin: '-45% 0px -50% 0px' },
-  );
-  navLinks.forEach((a) => {
-    const el = document.querySelector(a.hash);
-    if (el) navObs.observe(el);
-  });
-
-  if (html.classList.contains('anim')) {
-    // Elements entering together appear one after another.
-    const revealObs = new IntersectionObserver(
-      (entries) => {
-        const entering = entries.filter((e) => e.isIntersecting).map((e) => e.target as HTMLElement);
-        entering.filter((el) => !el.hasAttribute('data-after-name')).forEach((el, i) => {
-          const base = el.hasAttribute('data-hero') ? 350 : 0;
-          el.style.transitionDelay = `${base + Math.min(i, 8) * 90}ms`;
-          el.classList.add('in');
-          revealObs.unobserve(el);
-        });
-      },
-      { rootMargin: '0px 0px -8% 0px' },
-    );
-    document.querySelectorAll('[data-r]').forEach((el) => revealObs.observe(el));
-
-    // The hero statement (and its flip) waits until the typed name is finished.
-    const showAfterName = () =>
-      document.querySelectorAll<HTMLElement>('[data-after-name]').forEach((el) => {
-        el.style.transitionDelay = '0ms';
-        el.classList.add('in');
-      });
-    if ((window as any).__nameTyped) showAfterName();
-    else {
-      document.addEventListener('name-typed', showAfterName, { once: true });
-      setTimeout(showAfterName, 4000);
-    }
-
-    // Section rules draw in when the bottom of the section comes into view.
-    const lineObs = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) {
-          if (!e.isIntersecting) continue;
-          (e.target.parentElement as HTMLElement).classList.add('in');
-          lineObs.unobserve(e.target);
+    <section class="pt-20">
+      <p class="m-0 mb-6 font-pixel text-[12px] text-coin">WORLD 1-1 <span class="text-night-muted">· RESEARCH</span></p>
+      <div class="grid gap-6 sm:grid-cols-2">
+        {
+          t.papers.map((p) => (
+            <article class="card flex flex-col gap-3 border-2 border-night-line bg-night-2 p-5">
+              <Image src={FIGS[p.figure]} alt={p.figAlt} widths={[480, 960]} sizes="(min-width: 640px) 460px, 100vw" class="pix block aspect-video w-full object-cover" />
+              <p class="m-0 text-[12px] text-coin">IEEE ICOABCD 2026 · {p.role.toUpperCase()}</p>
+              <h3 class="m-0 text-[15px] leading-snug text-white">{p.title}</h3>
+              <p class="m-0 text-[#b5b5b5]">{p.finding}</p>
+            </article>
+          ))
         }
-      },
-      { rootMargin: '0px 0px -4% 0px' },
-    );
-    document.querySelectorAll<HTMLElement>('[data-line]').forEach((sec) => {
-      const sentinel = document.createElement('span');
-      sentinel.className = 'line-sentinel';
-      sec.append(sentinel);
-      lineObs.observe(sentinel);
-    });
-  }
-</script>
+      </div>
+    </section>
 
+    <section class="pt-20">
+      <p class="m-0 mb-6 font-pixel text-[12px] text-coin">WORLD 1-2 <span class="text-night-muted">· WORK</span></p>
+      <div class="flex flex-col gap-3">
+        {
+          t.jobs.map((j) => (
+            <div class="flex flex-wrap items-center justify-between gap-3 border-2 border-night-line bg-night-2 p-5">
+              <span class="font-semibold text-white">{j.org}</span>
+              <span class="text-[#b5b5b5]">{j.role}</span>
+              <span class="font-pixel text-[10px] text-night-muted">2026</span>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="pt-20">
+      <p class="m-0 mb-6 font-pixel text-[12px] text-coin">WORLD 1-3 <span class="text-night-muted">· BUILDS</span></p>
+      <div class="grid gap-6 sm:grid-cols-2">
+        {
+          projects.map((p) => (
+            <article class="card flex flex-col gap-3 border-2 border-night-line bg-night-2 p-5">
+              <Image src={p.img} alt={p.alt} widths={[480, 960]} sizes="(min-width: 640px) 460px, 100vw" class="pix block aspect-[4/3] w-full object-cover" />
+              <h3 class="m-0 text-[15px] text-white">{p.title.split(':')[0]}</h3>
+              <p class="m-0 text-[#b5b5b5]">{p.title.split(':')[1]?.trim()}</p>
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="pt-20">
+      <p class="m-0 mb-6 font-pixel text-[12px] text-coin">WORLD 1-4 <span class="text-night-muted">· ACHIEVEMENTS</span></p>
+      <div class="border-t-2 border-dashed border-night-line">
+        {
+          t.awards.items.map((it) => (
+            <div class="flex flex-wrap items-center gap-4 border-b-2 border-dashed border-night-line py-4">
+              <span class={`px-2 py-1.5 font-pixel text-[10px] text-night ${BADGE[it.level]}`}>{LEVEL[it.level]}</span>
+              <a href={CERTS[it.cert].src} target="_blank" rel="noopener" class="text-[#e6e6e6] underline decoration-night-line underline-offset-4 hover:text-coin">{it.text}</a>
+              <span class="ml-auto text-night-muted">{it.year}</span>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <footer class="pt-28 text-center">
+      <p class="m-0 font-pixel text-[18px] text-white">CONTINUE?</p>
+      <p class="m-0 mt-6 flex flex-wrap justify-center gap-7">
+        <a class="text-coin underline underline-offset-4 hover:text-white" href={mail}>email</a>
+        <a class="text-coin underline underline-offset-4 hover:text-white" href={LINKS.github}>github</a>
+        <a class="text-coin underline underline-offset-4 hover:text-white" href={LINKS.linkedin}>linkedin</a>
+        <a class="text-coin underline underline-offset-4 hover:text-white" href={LINKS.cv}>cv</a>
+      </p>
+    </footer>
+  </div>
+</div>
+
+<script>
+  import { DINO, CACTUS } from '../data/pixels';
+
+  const pro = document.getElementById('pro')!;
+  const play = document.getElementById('play')!;
+  const canvas = document.querySelector<HTMLCanvasElement>('[data-game]')!;
+  const scoreEl = document.querySelector<HTMLElement>('[data-score]')!;
+  const ctx = canvas.getContext('2d')!;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+
+  // The walking dino crosses the full width of its line.
+  const door = document.querySelector<HTMLElement>('[data-play-open]')!;
+  const fitWalk = () => door.style.setProperty('--walk', `${door.clientWidth - 30}px`);
+  fitWalk();
+  addEventListener('resize', fitWalk);
+
+  // ── Dino game ──
+  type Cactus = { x: number; s: number };
+  type Game = { y: number; vy: number; cacti: Cactus[]; t: number; over: boolean };
+  let g: Game;
+  let raf = 0;
+  const W = 940;
+  const GROUND = 190;
+
+  function reset() {
+    g = { y: 0, vy: 0, cacti: [{ x: 700, s: 2 }, { x: 1080, s: 3 }], t: 0, over: false };
+    scoreEl.textContent = '00000';
+  }
+
+  function tick() {
+    if (g.over) return;
+    g.t++;
+    g.vy -= 0.9;
+    g.y = Math.max(0, g.y + g.vy);
+    if (g.y === 0) g.vy = 0;
+    const speed = 5 + g.t / 900;
+    for (const c of g.cacti) c.x -= speed;
+    if (g.cacti[0].x < -40) {
+      g.cacti.shift();
+      const last = g.cacti[g.cacti.length - 1];
+      g.cacti.push({ x: Math.max(W + 20, last.x + 280 + Math.random() * 320), s: 2 + Math.floor(Math.random() * 2) });
+    }
+    for (const c of g.cacti) {
+      const w = 9 * c.s;
+      const h = 17 * c.s;
+      if (c.x < 56 + 40 && c.x + w - 4 > 64 && g.y < h - 6) g.over = true;
+    }
+    if (g.t % 6 === 0) scoreEl.textContent = String(Math.floor(g.t / 6)).padStart(5, '0');
+  }
+
+  function draw() {
+    ctx.fillStyle = '#0e0e10';
+    ctx.fillRect(0, 0, W, 220);
+    // stars drift slowly
+    ctx.fillStyle = '#5a5a5a';
+    for (const [sx, sy] of [[80, 30], [260, 60], [420, 24], [610, 50], [790, 34], [880, 70]]) {
+      ctx.fillRect((((sx - g.t * 0.3) % W) + W) % W, sy, 3, 3);
+    }
+    // crescent moon
+    ctx.fillStyle = '#d9d9d9';
+    ctx.beginPath();
+    ctx.arc(820, 46, 16, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#0e0e10';
+    ctx.beginPath();
+    ctx.arc(812, 40, 14, 0, Math.PI * 2);
+    ctx.fill();
+    // ground
+    ctx.fillStyle = '#8f8f8f';
+    ctx.fillRect(0, GROUND, W, 2);
+    // dino and cacti
+    ctx.fillStyle = '#e6e6e6';
+    const oy = GROUND - 48 - g.y;
+    for (const [px, py] of DINO) ctx.fillRect(56 + px * 3, oy + py * 3, 3, 3);
+    for (const c of g.cacti) {
+      const top = GROUND - 17 * c.s;
+      for (const [px, py] of CACTUS) ctx.fillRect(c.x + px * c.s, top + py * c.s, c.s, c.s);
+    }
+    if (g.over) {
+      ctx.fillStyle = '#ffffff';
+      ctx.textAlign = 'center';
+      ctx.font = '16px "Press Start 2P", monospace';
+      ctx.fillText('GAME OVER', W / 2, 100);
+      ctx.font = '10px "Press Start 2P", monospace';
+      ctx.fillText('JUMP TO RETRY', W / 2, 128);
+    }
+  }
+
+  function loop() {
+    tick();
+    draw();
+    raf = requestAnimationFrame(loop);
+  }
+  function start() {
+    if (!raf) raf = requestAnimationFrame(loop);
+  }
+  function stop() {
+    cancelAnimationFrame(raf);
+    raf = 0;
+  }
+
+  function jump() {
+    if (g.over) {
+      reset();
+      return;
+    }
+    start(); // with reduced motion the game waits for the first jump
+    if (g.y === 0) g.vy = 13;
+  }
+
+  // ── Switching modes ──
+  function openPlay() {
+    pro.hidden = true;
+    play.hidden = false;
+    document.documentElement.style.background = '#0e0e10';
+    scrollTo(0, 0);
+    reset();
+    draw();
+    if (!reduce.matches) start();
+    document.querySelector<HTMLElement>('[data-jump]')!.focus({ preventScroll: true });
+  }
+  function closePlay() {
+    stop();
+    play.hidden = true;
+    pro.hidden = false;
+    document.documentElement.style.background = '';
+    scrollTo(0, 0);
+    door.focus({ preventScroll: true });
+  }
+
+  door.addEventListener('click', openPlay);
+  document.querySelector('[data-play-close]')!.addEventListener('click', closePlay);
+  document.querySelector('[data-jump]')!.addEventListener('click', jump);
+  addEventListener('keydown', (e) => {
+    if (play.hidden) return;
+    if (e.key === 'Escape') closePlay();
+    else if ((e.key === ' ' || e.key === 'ArrowUp') && document.activeElement?.tagName !== 'A') {
+      e.preventDefault();
+      jump();
+    }
+  });
+  reduce.addEventListener('change', () => {
+    if (reduce.matches) stop();
+    else if (!play.hidden) start();
+  });
+</script>

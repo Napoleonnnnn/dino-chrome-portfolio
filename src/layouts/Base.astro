@@ -28,7 +28,7 @@ const ogUrl = new URL(og.src, site).href;
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <meta name="theme-color" content="#f4f1ea" />
+    <meta name="theme-color" content="#ffffff" />
     <meta property="og:type" content="profile" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -36,17 +36,7 @@ const ogUrl = new URL(og.src, site).href;
     <meta property="og:image" content={ogUrl} />
     <meta property="og:locale" content="en_US" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script is:inline>
-      // Turn on scroll animations before first paint, unless the visitor prefers less motion.
-      // If the page script never runs, show everything after 3 s.
-      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        document.documentElement.classList.add('anim');
-        setTimeout(function () {
-          if (!window.__reveal) document.documentElement.classList.remove('anim');
-        }, 3000);
-      }
-    </script>
-      <!-- Umami: cookieless visitor analytics (cloud.umami.is) -->
+    <!-- Umami: cookieless visitor analytics (cloud.umami.is) -->
     <script is:inline defer src="https://cloud.umami.is/script.js" data-website-id="ad64ea12-d57e-4455-9915-9ee97952cfb7"></script>
   </head>
   <body>

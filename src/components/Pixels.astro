@@ -1,0 +1,17 @@
+---
+/** Draws one of the pixel sprites as a crisp inline SVG that takes the text colour. */
+import { DINO, CACTUS } from '../data/pixels';
+
+interface Props {
+  sprite: 'dino' | 'cactus';
+  class?: string;
+}
+
+const { sprite, class: cls = '' } = Astro.props;
+const cells = sprite === 'dino' ? DINO : CACTUS;
+const box = sprite === 'dino' ? '0 0 16 16' : '0 0 9 17';
+---
+
+<svg aria-hidden="true" viewBox={box} shape-rendering="crispEdges" class:list={['block', cls]}>
+  <g fill="currentColor">{cells.map(([x, y]) => <rect x={x} y={y} width="1.02" height="1.02" />)}</g>
+</svg>
