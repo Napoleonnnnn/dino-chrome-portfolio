@@ -4,7 +4,7 @@ import portrait from '../assets/portrait.jpg';
 import kecapiTeam from '../assets/kecapi-team.jpg';
 import elexeaProduct from '../assets/elexea-product.jpg';
 import figSheep from '../assets/fig-sheep-gradcam.png';
-import figFish from '../assets/fig-fish-heads.png';
+import figFish from '../assets/fig-fish-gradcam.png';
 import CertLink from './CertLink.astro';
 import Pixels from './Pixels.astro';
 import { CONTENT, LINKS, type Lang } from '../data/content';
@@ -27,8 +27,9 @@ const t = CONTENT[lang];
 const mail = `mailto:${LINKS.email}`;
 
 const h2 = 'm-0 mb-3 text-[20px] font-semibold';
-const rowCls = 'row flex flex-col gap-4 sm:flex-row sm:items-start sm:gap-6';
-const thumbCls = 'thumb block aspect-[10/7] w-full rounded object-cover sm:w-[200px] sm:shrink-0';
+const rowCls = 'row grid grid-cols-[96px_minmax(0,1fr)] items-start gap-x-4 gap-y-2 sm:grid-cols-[200px_minmax(0,1fr)] sm:gap-x-6';
+const thumbCls = 'thumb block aspect-[10/7] w-full rounded sm:row-span-2';
+const bodyCls = 'col-span-2 m-0 sm:col-span-1 sm:col-start-2';
 const meta = 'text-[14px] text-muted';
 const venue = 'font-mono text-[13px]';
 
@@ -45,12 +46,22 @@ const BADGE: Record<string, string> = { International: 'bg-coin', National: 'bg-
 <!-- ───────────────────────── PRO MODE ───────────────────────── -->
 <div id="pro">
   <main class="mx-auto max-w-[860px] px-6 pt-12 pb-16 sm:pt-16">
-    <section class="flex flex-col-reverse gap-8 sm:flex-row sm:items-center sm:gap-10">
-      <div class="flex flex-1 flex-col gap-4">
-        <div>
-          <h1 class="m-0 text-[34px] leading-tight font-semibold tracking-[-0.01em] sm:text-[38px]">Akbar Permana</h1>
-          <p class="m-0 mt-1 text-[14px] text-muted">{t.degree}</p>
-        </div>
+    <section class="grid grid-cols-[minmax(0,1fr)_88px] items-center gap-x-5 gap-y-4 sm:grid-cols-[minmax(0,1fr)_240px] sm:gap-x-10">
+      <div class="self-center sm:self-end">
+        <h1 class="m-0 text-[28px] leading-tight font-semibold tracking-[-0.01em] sm:text-[38px]">Akbar Permana</h1>
+        <p class="m-0 mt-1 text-[13px] text-muted sm:text-[14px]">
+          {t.degree.split(' · ').map((part, i) => (i === 0 ? <span>{part}</span> : <span class="block sm:inline"><span class="hidden sm:inline"> · </span>{part}</span>))}
+        </p>
+      </div>
+      <Image
+        src={portrait}
+        alt={t.hero.photoAlt}
+        widths={[176, 480]}
+        sizes="(min-width: 640px) 240px, 88px"
+        loading="eager"
+        class="col-start-2 row-start-1 block h-[104px] w-[88px] rounded-md object-cover object-[50%_20%] sm:row-span-2 sm:h-[290px] sm:w-[240px]"
+      />
+      <div class="col-span-2 flex flex-col gap-4 sm:col-span-1 sm:self-start">
         {t.bio.map((para) => <p class="m-0">{para}</p>)}
         <p class="m-0 flex flex-wrap gap-x-5 gap-y-1">
           <a class="lnk" href={mail}>Email</a>
@@ -59,14 +70,6 @@ const BADGE: Record<string, string> = { International: 'bg-coin', National: 'bg-
           <a class="lnk" href={LINKS.linkedin} rel="me">LinkedIn</a>
         </p>
       </div>
-      <Image
-        src={portrait}
-        alt={t.hero.photoAlt}
-        widths={[240, 480]}
-        sizes="240px"
-        loading="eager"
-        class="block h-[260px] w-[210px] rounded-md object-cover object-[50%_20%] sm:h-[290px] sm:w-[240px]"
-      />
     </section>
 
     <!-- The walking dino is also the hidden door to play mode. -->
@@ -92,7 +95,7 @@ const BADGE: Record<string, string> = { International: 'bg-coin', National: 'bg-
         {
           t.papers.map((p) => (
             <article class={rowCls}>
-              <Image src={FIGS[p.figure]} alt={p.figAlt} widths={[200, 400]} sizes="(min-width: 640px) 200px, 100vw" class={`${thumbCls} border border-rule bg-white`} />
+              <Image src={FIGS[p.figure]} alt={p.figAlt} widths={[200, 400]} sizes="(min-width: 640px) 200px, 96px" class={`${thumbCls} border border-rule bg-white object-contain p-1`} />
               <div class="min-w-0 flex-1">
                 <h3 class="m-0 text-[16px] leading-snug font-semibold">
                   <CertLink img={CERTS[p.cert]} alt={t.authorCert} class="text-ink">{p.title}</CertLink>
@@ -108,8 +111,8 @@ const BADGE: Record<string, string> = { International: 'bg-coin', National: 'bg-
                 <p class={`m-0 ${meta}`}>
                   <span class={venue}>IEEE ICoABCD 2026</span> · {p.role} · {p.status.toLowerCase()}
                 </p>
-                <p class="m-0 mt-2">{p.finding}</p>
               </div>
+              <p class={bodyCls}>{p.finding}</p>
             </article>
           ))
         }
@@ -147,14 +150,14 @@ const BADGE: Record<string, string> = { International: 'bg-coin', National: 'bg-
         {
           projects.map((p) => (
             <article class={rowCls}>
-              <Image src={p.img} alt={p.alt} widths={[200, 400]} sizes="(min-width: 640px) 200px, 100vw" class={thumbCls} />
+              <Image src={p.img} alt={p.alt} widths={[200, 400]} sizes="(min-width: 640px) 200px, 96px" class={`${thumbCls} object-cover`} />
               <div class="min-w-0 flex-1">
                 <h3 class="m-0 text-[16px] leading-snug font-semibold">
                   <a class="lnk text-ink" href={p.href} target="_blank" rel="noopener">{p.title}</a>
                 </h3>
                 <p class={`m-0 ${meta}`}>{p.meta}</p>
-                <p class="m-0 mt-2">{p.body}</p>
               </div>
+              <p class={bodyCls}>{p.body}</p>
             </article>
           ))
         }
