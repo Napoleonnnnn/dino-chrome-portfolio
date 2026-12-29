@@ -73,9 +73,9 @@ const BADGE: Record<string, string> = { International: 'bg-coin', National: 'bg-
     <button
       type="button"
       data-play-open
-      aria-label="Play the dino game"
+      aria-label="Play the dino game (click three times, or press Enter)"
       title="psst"
-      class="dino-door relative mt-10 block h-11 w-full cursor-pointer overflow-hidden border-0 border-b border-[#c9c9c9] bg-transparent p-0 text-dino"
+      class="dino-door relative touch-manipulation select-none mt-10 block h-11 w-full cursor-pointer overflow-hidden border-0 border-b border-[#c9c9c9] bg-transparent p-0 text-dino"
     >
       <span class="walk absolute bottom-0 left-0 block" data-walk>
         <span class="hop block"><Pixels sprite="dino" class="h-7 w-7" /></span>
@@ -440,7 +440,25 @@ const BADGE: Record<string, string> = { International: 'bg-coin', National: 'bg-
     door.focus({ preventScroll: true });
   }
 
-  door.addEventListener('click', openPlay);
+  // Three clicks or taps in quick succession open play mode (counted by hand so
+  // it also works on phones).
+  let taps = 0;
+  let lastTap = 0;
+  door.addEventListener('click', (e) => {
+    taps = e.timeStamp - lastTap < 450 ? taps + 1 : 1;
+    lastTap = e.timeStamp;
+    if (taps === 3) {
+      taps = 0;
+      openPlay();
+    }
+  });
+  // Keyboard users press Enter or Space on the focused dino.
+  door.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      openPlay();
+    }
+  });
   document.querySelector('[data-play-close]')!.addEventListener('click', closePlay);
   document.querySelector('[data-jump]')!.addEventListener('click', jump);
   addEventListener('keydown', (e) => {
