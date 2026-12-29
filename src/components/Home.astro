@@ -203,15 +203,9 @@ const BADGE: Record<string, string> = { International: 'bg-coin', National: 'bg-
     </section>
 
     <footer id="contact" class="mt-20 flex flex-wrap items-baseline justify-between gap-4 border-t border-rule pt-6 text-[14px]">
-      <p class="m-0">{t.footer.line.map((w) => w.trim()).join(' ')}</p>
-      <p class="m-0 flex flex-wrap gap-x-5">
-        <a class="lnk" href={mail}>Email</a>
-        <a class="lnk" href={LINKS.cv}>CV</a>
-        <a class="lnk" href={LINKS.github} rel="me">GitHub</a>
-        <a class="lnk" href={LINKS.linkedin} rel="me">LinkedIn</a>
-      </p>
+      <p class="m-0">{t.footer.line.map((w) => w.trim()).join(' ')} <a class="lnk" href={mail}>Email me</a>.</p>
+      <p class="m-0 text-muted">© 2026</p>
     </footer>
-    <p class="m-0 mt-6 text-[13px] text-muted">© 2026</p>
   </main>
 </div>
 
