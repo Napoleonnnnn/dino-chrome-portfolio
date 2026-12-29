@@ -25,8 +25,8 @@ export const CONTENT = {
     },
     nav: { research: 'Research', experience: 'Experience', impact: 'Projects', contact: 'Contact' },
     bio: [
-      "I'm a computer engineer working where AI meets hardware. I build computer-vision systems, take them from experiment to production, and put them on devices that people actually use. The part I care about most is the unglamorous one: making sure a model works for the right reasons, and keeps working once it leaves the lab.",
-      "I've worked as an ML engineer intern, presented at IEEE conferences, led funded hardware projects, and taught programming at my university.",
+      "I'm a computer engineering student at Universitas Syiah Kuala. I work mostly on computer vision, and I also build IoT and embedded systems.",
+      "I've interned at Croptic AI and Diskominsa Aceh, co-written two IEEE conference papers, and been a teaching assistant since 2024.",
     ],
     degree: 'B.Eng. Computer Engineering · GPA 3.83 / 4',
     researchIntro:
