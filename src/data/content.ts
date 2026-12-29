@@ -55,7 +55,7 @@ export const CONTENT = {
         status: 'Proceedings to appear',
         title:
           'A Comparative Study of Flat and Hierarchical Classification of Sheep Pregnancy Status and Stage under Class Imbalance and Session Shortcuts',
-        authors: ['Akbar Permana', 'Afnan', 'Kahlil Muchtar', 'M. Ghufran'],
+        authors: ['Akbar Permana', 'Afnan', 'Kahlil Muchtar', 'Muhammad Ghufran'],
         finding:
           'Showed that a baseline using only the capture date already reaches 70.1% accuracy, exposing shortcut learning in the data, and that under grouped cross-validation flat and hierarchical deep classifiers are statistically tied (78.2% vs 74.9%).',
         tags: ['Shortcut learning', 'Hierarchical classification', 'Grouped cross-validation', 'Class imbalance'],
@@ -69,7 +69,7 @@ export const CONTENT = {
         venue: VENUE,
         status: 'Proceedings to appear',
         title: 'Leakage-Aware Multi-Task Learning for Joint Fish Species and Freshness Classification from Eye Images',
-        authors: ['M. Ghufran', 'Afnan', 'Kahlil Muchtar', 'Akbar Permana'],
+        authors: ['Muhammad Ghufran', 'Afnan', 'Kahlil Muchtar', 'Akbar Permana'],
         finding:
           'Showed that a standard image-level split leaks near-duplicates into 31.4% of the test set and inflates macro F1 on the harder task by about five points, and that conditioning one task head on the other closes 77% of the gap to a flat joint classifier.',
         tags: ['Data leakage', 'Multi-task learning', 'Group-level splitting', 'EfficientNetV2'],
