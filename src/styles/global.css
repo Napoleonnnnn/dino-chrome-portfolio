@@ -41,6 +41,13 @@
   transition: background-size 0.25s;
 }
 .lnk:hover { background-size: 100% 1px; }
+/* Black links (titles, company names) get a quiet dotted underline so they read as links. */
+.lnk-ink {
+  color: inherit;
+  text-decoration: underline dotted #a3a3a3 1px;
+  text-underline-offset: 4px;
+}
+.lnk-ink:hover { color: var(--color-accent); text-decoration: underline solid var(--color-accent) 1px; }
 }
 
 /* A row (paper or project): its thumbnail lifts a little on hover. */
